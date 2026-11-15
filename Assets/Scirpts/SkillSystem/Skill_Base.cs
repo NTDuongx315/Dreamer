@@ -18,6 +18,7 @@ public class Skill_Base : MonoBehaviour
         skillManager = GetComponentInParent<Player_SkillManager>();
         lastTimeUsed = lastTimeUsed - cooldown;
         player = GetComponentInParent<Player>();
+        damageScaleData = new DamageScaleData();
     }
 
     public virtual void TryUseSkill()
@@ -32,13 +33,10 @@ public class Skill_Base : MonoBehaviour
         damageScaleData = upgrade.damageScale;
     }
 
-    public bool CanUseSkill()
+    public virtual bool CanUseSkill()
     {
         if (upgradeType == SkillUpgradeType.None) return false;
         if (OnCoolDown()) return false;
-        
-        //mana check
-        //unlock check
         
         return true;
     }

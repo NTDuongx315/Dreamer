@@ -4,27 +4,47 @@ using UnityEngine;
 
 public class Skill_SwordThrow : Skill_Base
 {
+    private Skill_ObjectSword currentSword;
+    
+    [Header("Sword Upgrade")]
+    [SerializeField] private GameObject swordPrefab;
     [Range(0,10)]
     [SerializeField] private float throwPower = 5;
-    [SerializeField] private float swordGravity = 3.5f;
     
     [Header("Trajectory predictions")]
     [SerializeField] private GameObject predictionDot;
     [SerializeField] private int numberOfDots = 20;
     [SerializeField] private float spaceBetweenDots = .5f;
+    private float swordGravity = 3.5f;
     private Transform[] dots;
     private Vector2 confirmedDirection;
 
     protected override void Awake()
     {
         base.Awake();
+        swordGravity = swordPrefab.GetComponent<Rigidbody2D>().gravityScale;
         dots = GenerateDots();
+    }
+
+    public override bool CanUseSkill()
+    {
+        if (currentSword != null)
+        {
+            currentSword.GetSwordBack();
+            return false;
+        }
+        return base.CanUseSkill();
     }
 
     public void ThrowSword()
     {
-        Debug.Log("piuuuuuuuuuuuuu");
+        GameObject newSword = Instantiate(swordPrefab, dots[1].position, Quaternion.identity);
+        
+        currentSword = newSword.GetComponent<Skill_ObjectSword>();
+        currentSword.SetupSword(this, GetThrowPower());
     }
+
+    private Vector2 GetThrowPower() => confirmedDirection * (throwPower * 10);
 
     public void PredictedTrajectory(Vector2 direction)
     {

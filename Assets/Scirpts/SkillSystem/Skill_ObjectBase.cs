@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class Skill_ObjectBase : MonoBehaviour
 {
+    [SerializeField] private GameObject onHitVfx;
+    
+    [Space]
     [SerializeField] protected LayerMask whatIsEnemy;
     [SerializeField] protected Transform targetPosition;
     [SerializeField] protected float checkRadius = 1;
@@ -10,6 +13,7 @@ public class Skill_ObjectBase : MonoBehaviour
     protected Entity_Stats playerStats;
     protected DamageScaleData damageScale;
     protected ElementalType usedElement;
+    protected bool targetGotHit;
 
     protected Collider2D[] EnemiesAround(Transform t, float radius)
     {
@@ -25,10 +29,13 @@ public class Skill_ObjectBase : MonoBehaviour
 
             AttackData attackData = playerStats.GetAttackData(damageScale);
 
-            damagable.TakeDamage(attackData.physicalDamage, attackData.elementalDamage, attackData.element , transform);
+            targetGotHit = damagable.TakeDamage(attackData.physicalDamage, attackData.elementalDamage, attackData.element , transform);
             
             if(attackData.element != ElementalType.None)
                 target.GetComponent<Entity_StatusHandler>().ApplyStatusEffect(attackData.element, attackData.effectData);
+            
+            if(targetGotHit)
+                Instantiate(onHitVfx, target.transform.position, Quaternion.identity);
             
             usedElement = attackData.element;
         }

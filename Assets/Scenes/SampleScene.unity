@@ -5171,8 +5171,8 @@ MonoBehaviour:
   skillType: 3
   upgradeType: 11
   cooldown: 0
-  throwPower: 5
-  swordGravity: 3.5
+  swordPrefab: {fileID: 6412226929234092168, guid: 13f15539afe020242ada3c77d07650be, type: 3}
+  throwPower: 3.5
   predictionDot: {fileID: 3147481861485545314, guid: f5e241629b550284aa9414dbb44a425f, type: 3}
   numberOfDots: 20
   spaceBetweenDots: 0.03
@@ -6911,9 +6911,9 @@ GameObject:
   - component: {fileID: 1169564288}
   - component: {fileID: 1169564291}
   - component: {fileID: 1169564292}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: PLayer
-  m_TagString: Player
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7094,7 +7094,7 @@ MonoBehaviour:
   targetCheckRadius: 1
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 256
   parryRecover: 0.2
 --- !u!114 &1169564289
 MonoBehaviour:
@@ -7136,7 +7136,7 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     fireDamage:
-      baseValue: 0
+      baseValue: 50
       mods: []
     lightningDamage:
       baseValue: 0
@@ -15466,7 +15466,7 @@ MonoBehaviour:
   targetCheckRadius: 1
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
 --- !u!114 &2094633452669118043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15500,7 +15500,7 @@ MonoBehaviour:
   animSpeed: 1
   whatIsPlayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
   playerCheck: {fileID: 715274541734202565}
   playerCheckDistance: 10
 --- !u!4 &2221378699219555179
@@ -15747,13 +15747,13 @@ GameObject:
   - component: {fileID: 5948655200683219786}
   - component: {fileID: 1046610765737470102}
   - component: {fileID: 5781076427024352991}
-  m_Layer: 8
+  m_Layer: 9
   m_Name: BuffObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3358837043377181741
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16025,13 +16025,13 @@ GameObject:
   - component: {fileID: 5390304236754000434}
   - component: {fileID: 4240814931072875214}
   - component: {fileID: 5541051156299223252}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: ChestObject
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &5338026340609736052
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -16280,13 +16280,13 @@ GameObject:
   - component: {fileID: 1924651422490615913}
   - component: {fileID: 4199072340712698690}
   - component: {fileID: 2280359052208531923}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Enemy_Skeleton
-  m_TagString: Enemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &7219323403541375242
 GameObject:
   m_ObjectHideFlags: 0
