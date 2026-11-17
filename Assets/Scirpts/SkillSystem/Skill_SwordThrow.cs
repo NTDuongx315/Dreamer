@@ -11,6 +11,16 @@ public class Skill_SwordThrow : Skill_Base
     [Range(0,10)]
     [SerializeField] private float throwPower = 5;
     
+    [Header("Pierce Sword")]
+    [SerializeField] private GameObject pierceSwordPrefab;
+    public int pierceAmount = 3;
+    
+    [Header("Spin Sword")]
+    [SerializeField] private GameObject spinSwordPrefab;
+    public int maxDistance = 5;
+    public int attackPerSecond = 4;
+    public float maxSpinDuration;
+    
     [Header("Trajectory predictions")]
     [SerializeField] private GameObject predictionDot;
     [SerializeField] private int numberOfDots = 20;
@@ -38,10 +48,22 @@ public class Skill_SwordThrow : Skill_Base
 
     public void ThrowSword()
     {
-        GameObject newSword = Instantiate(swordPrefab, dots[1].position, Quaternion.identity);
+        GameObject newSword = Instantiate(GetSwordPrefab(), dots[1].position, Quaternion.identity);
         
         currentSword = newSword.GetComponent<Skill_ObjectSword>();
         currentSword.SetupSword(this, GetThrowPower());
+    }
+
+    private GameObject GetSwordPrefab()
+    {
+        if (Unlocked(SkillUpgradeType.SwordThrow))
+            return swordPrefab;
+        if (Unlocked(SkillUpgradeType.SwordThrow_Pierce))
+            return pierceSwordPrefab;
+        if (Unlocked(SkillUpgradeType.SwordThrow_Spin))
+            return spinSwordPrefab;
+
+        return null;
     }
 
     private Vector2 GetThrowPower() => confirmedDirection * (throwPower * 10);

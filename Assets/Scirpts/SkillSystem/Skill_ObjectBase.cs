@@ -10,10 +10,16 @@ public class Skill_ObjectBase : MonoBehaviour
     [SerializeField] protected Transform targetPosition;
     [SerializeField] protected float checkRadius = 1;
 
+    protected Animator anim;
     protected Entity_Stats playerStats;
     protected DamageScaleData damageScale;
     protected ElementalType usedElement;
     protected bool targetGotHit;
+
+    protected virtual void Awake()
+    {
+        anim = GetComponentInChildren<Animator>();
+    }
 
     protected Collider2D[] EnemiesAround(Transform t, float radius)
     {
@@ -22,7 +28,8 @@ public class Skill_ObjectBase : MonoBehaviour
     
     protected void DamageEnemiesInRadius(Transform t, float radius)
     {
-        foreach (var target in EnemiesAround(targetPosition, radius))
+        //foreach (var target in EnemiesAround(targetPosition, radius))
+        foreach (var target in EnemiesAround(t, radius))
         {
             IDamagAble damagable = target.GetComponent<IDamagAble>();
             if (damagable == null) continue;

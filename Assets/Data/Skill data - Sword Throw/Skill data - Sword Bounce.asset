@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b98bf15add5984cafec9755d8b4f22, type: 3}
+  m_Name: Skill data - Sword Bounce
+  m_EditorClassIdentifier: 
+  name: Sword Bounce
+  description: Throw Sword bounce on enemy to enemy
+  icon: {fileID: 532282208441007744, guid: aec13f3b9c767454b894420bd3b6ff40, type: 3}
+  cost: 5
+  unlockbyDefault: 0
+  skillType: 3
+  upgradeData:
+    upgradeType: 14
+    cooldown: 0
+    damageScale:
+      physical: 1
+      element: 1
+      chillDuration: 3
+      chillSlowEffect: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      lightningDuration: 3
+      lightningDamageScale: 1
+      lightningCharge: 0.4

@@ -11,7 +11,7 @@ public class Skill_ObjectSword : Skill_ObjectBase
     protected float combackSpeed = 20;
     protected float maxAllowDistance = 20;
 
-    private void Update()
+    protected virtual void Update()
     {
         transform.right = rb.linearVelocity;
         HandleComeback();
