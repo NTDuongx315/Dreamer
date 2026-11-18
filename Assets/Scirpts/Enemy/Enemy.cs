@@ -64,7 +64,7 @@ public class Enemy : Entity
 
     private void HandlePlayerDeath()
     {
-            stateMachine.changeState(idleState);
+        stateMachine.changeState(idleState);
     }
 
     public void TryEnterBattleState(Transform player)

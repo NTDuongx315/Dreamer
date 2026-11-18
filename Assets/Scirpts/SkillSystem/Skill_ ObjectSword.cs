@@ -17,7 +17,7 @@ public class Skill_ObjectSword : Skill_ObjectBase
         HandleComeback();
     }
 
-    public void GetSwordBack() => shouldComeBack = true;
+    public void GetSwordBackToPlayer() => shouldComeBack = true;
 
     public virtual void SetupSword(Skill_SwordThrow swordManager, Vector2 direction)
     {
@@ -36,7 +36,7 @@ public class Skill_ObjectSword : Skill_ObjectBase
         float distance = Vector2.Distance(transform.position, player.position);
         
         if (distance >= maxAllowDistance) 
-            GetSwordBack();
+            GetSwordBackToPlayer();
         
         if (!shouldComeBack) return;
         

@@ -15,7 +15,7 @@ public class Skill_ObjectSwordSpin : Skill_ObjectSword
         maxDistance = swordManager.maxDistance;
         attackPerSecond = swordManager.attackPerSecond;
         
-        Invoke(nameof(GetSwordBack), swordManager.maxSpinDuration);
+        Invoke(nameof(GetSwordBackToPlayer), swordManager.maxSpinDuration);
     }
 
     protected override void Update()

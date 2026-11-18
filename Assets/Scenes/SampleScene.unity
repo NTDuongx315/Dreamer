@@ -6790,16 +6790,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillType: 3
-  upgradeType: 12
+  upgradeType: 14
   cooldown: 0
   swordPrefab: {fileID: 6412226929234092168, guid: 13f15539afe020242ada3c77d07650be, type: 3}
   throwPower: 3.5
   pierceSwordPrefab: {fileID: 5656178383888585170, guid: e8847adc4a0557845818e0a81af17ecb, type: 3}
   pierceAmount: 2
+  pierceThrowPower: 5
   spinSwordPrefab: {fileID: 1450773542144698943, guid: 53925f27f35cecf4a8a093822579fc98, type: 3}
   maxDistance: 5
   attackPerSecond: 6
   maxSpinDuration: 5
+  spinThrowPower: 5
+  swordBouncePrefab: {fileID: 6164960001487721170, guid: f326bfa89b5e8ce42b106b9783d4f294, type: 3}
+  bounceCount: 5
+  bounceSpeed: 15
+  bounceThrowPower: 5
   predictionDot: {fileID: 3147481861485545314, guid: f5e241629b550284aa9414dbb44a425f, type: 3}
   numberOfDots: 20
   spaceBetweenDots: 0.03
@@ -9080,10 +9086,10 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     fireDamage:
-      baseValue: 50
+      baseValue: 0
       mods: []
     lightningDamage:
-      baseValue: 0
+      baseValue: 50
       mods: []
   deffense:
     armor:
@@ -11094,7 +11100,7 @@ RectTransform:
   m_Father: {fileID: 1502726022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -0.0001373291, y: 0}
   m_SizeDelta: {x: -0.000015259, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -17268,7 +17274,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1957628018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17504,7 +17510,7 @@ MonoBehaviour:
   groundCheck: {fileID: 1333114344}
   primaryWallCheck: {fileID: 1957628026}
   secondaryWallCheck: {fileID: 1957628026}
-  battleSpeed: 3
+  battleSpeed: 0
   attackDistance: 2
   battleTimeDurration: 5
   minRetreatDistance: 1.4
@@ -17512,7 +17518,7 @@ MonoBehaviour:
   stunDuration: 1
   stunVelocity: {x: 5, y: 5}
   canBeStun: 0
-  moveSpeed: 1.4
+  moveSpeed: 0
   idleTimer: 2
   animSpeed: 1
   whatIsPlayer:
@@ -17544,7 +17550,7 @@ Transform:
   m_GameObject: {fileID: 1957628017}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.67, y: 4.35, z: -0.088373035}
+  m_LocalPosition: {x: 1.5, y: 4.38, z: -0.088373035}
   m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -19432,7 +19438,7 @@ Transform:
   m_GameObject: {fileID: 5140219730100821363}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.07, y: 4.48, z: -0.088373035}
+  m_LocalPosition: {x: -2.34, y: 4.48, z: -0.088373035}
   m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -19462,7 +19468,7 @@ MonoBehaviour:
   groundCheck: {fileID: 8889901440622518895}
   primaryWallCheck: {fileID: 3250754380399854712}
   secondaryWallCheck: {fileID: 3250754380399854712}
-  battleSpeed: 3
+  battleSpeed: 0
   attackDistance: 2
   battleTimeDurration: 5
   minRetreatDistance: 1.4
@@ -19470,7 +19476,7 @@ MonoBehaviour:
   stunDuration: 1
   stunVelocity: {x: 5, y: 5}
   canBeStun: 0
-  moveSpeed: 1.4
+  moveSpeed: 0
   idleTimer: 2
   animSpeed: 1
   whatIsPlayer:

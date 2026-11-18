@@ -21,7 +21,7 @@ public class Skill_ObjectBase : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
     }
 
-    protected Collider2D[] EnemiesAround(Transform t, float radius)
+    protected Collider2D[] GetEnemiesAround(Transform t, float radius)
     {
         return Physics2D.OverlapCircleAll(t.position, radius, whatIsEnemy);
     }
@@ -29,7 +29,7 @@ public class Skill_ObjectBase : MonoBehaviour
     protected void DamageEnemiesInRadius(Transform t, float radius)
     {
         //foreach (var target in EnemiesAround(targetPosition, radius))
-        foreach (var target in EnemiesAround(t, radius))
+        foreach (var target in GetEnemiesAround(t, radius))
         {
             IDamagAble damagable = target.GetComponent<IDamagAble>();
             if (damagable == null) continue;
@@ -53,7 +53,7 @@ public class Skill_ObjectBase : MonoBehaviour
         Transform target = null;
         float closestDistance = Mathf.Infinity;
 
-        foreach (var enemy in EnemiesAround(targetPosition, 10))
+        foreach (var enemy in GetEnemiesAround(targetPosition, 10))
         {
             float distance = Vector2.Distance(transform.position, enemy.transform.position);
             if (distance < closestDistance)

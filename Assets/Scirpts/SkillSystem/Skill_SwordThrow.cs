@@ -5,6 +5,7 @@ using UnityEngine;
 public class Skill_SwordThrow : Skill_Base
 {
     private Skill_ObjectSword currentSword;
+    private float currentThrowPower;
     
     [Header("Sword Upgrade")]
     [SerializeField] private GameObject swordPrefab;
@@ -14,12 +15,23 @@ public class Skill_SwordThrow : Skill_Base
     [Header("Pierce Sword")]
     [SerializeField] private GameObject pierceSwordPrefab;
     public int pierceAmount = 3;
+    [Range(0, 10)]
+    [SerializeField]  private float pierceThrowPower = 5;
     
     [Header("Spin Sword")]
     [SerializeField] private GameObject spinSwordPrefab;
     public int maxDistance = 5;
     public int attackPerSecond = 4;
     public float maxSpinDuration;
+    [Range(0, 10)]
+    [SerializeField] private float spinThrowPower = 5;
+    
+    [Header("Sword Bounce")]
+    [SerializeField] private GameObject swordBouncePrefab;
+    public int bounceCount = 5;
+    public float bounceSpeed = 15;
+    [Range(0, 10)]
+    [SerializeField] private float bounceThrowPower = 5;
     
     [Header("Trajectory predictions")]
     [SerializeField] private GameObject predictionDot;
@@ -38,9 +50,11 @@ public class Skill_SwordThrow : Skill_Base
 
     public override bool CanUseSkill()
     {
+        UpdateThrowPower();
+        
         if (currentSword != null)
         {
-            currentSword.GetSwordBack();
+            currentSword.GetSwordBackToPlayer();
             return false;
         }
         return base.CanUseSkill();
@@ -62,11 +76,32 @@ public class Skill_SwordThrow : Skill_Base
             return pierceSwordPrefab;
         if (Unlocked(SkillUpgradeType.SwordThrow_Spin))
             return spinSwordPrefab;
+        if (Unlocked(SkillUpgradeType.SwordThrow_Bounce))
+            return swordBouncePrefab;
 
         return null;
     }
+    
+    private void UpdateThrowPower()
+    {
+        switch (upgradeType)
+        {
+            case SkillUpgradeType.SwordThrow:
+                currentThrowPower = throwPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Pierce:
+                currentThrowPower = pierceThrowPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Spin:
+                currentThrowPower = spinThrowPower;
+                break;
+            case SkillUpgradeType.SwordThrow_Bounce:
+                currentThrowPower = bounceThrowPower;
+                break;
+        }
+    }
 
-    private Vector2 GetThrowPower() => confirmedDirection * (throwPower * 10);
+    private Vector2 GetThrowPower() => confirmedDirection * (currentThrowPower * 10);
 
     public void PredictedTrajectory(Vector2 direction)
     {
@@ -78,7 +113,7 @@ public class Skill_SwordThrow : Skill_Base
 
     private Vector2 GetTrajectorypoint(Vector2 direction, float time)
     {
-        float scalePower = throwPower * 10;
+        float scalePower = currentThrowPower * 10;
         
         //This gives the initial velocity - which is the starting speed and direction of the throw
         Vector2 initialVelocity = direction * scalePower;
