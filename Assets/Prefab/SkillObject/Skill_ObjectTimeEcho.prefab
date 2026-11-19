@@ -126,7 +126,7 @@ MonoBehaviour:
   whatIsEnemy:
     serializedVersion: 2
     m_Bits: 256
-  targetPosition: {fileID: 8538619166655027514}
+  targetPosition: {fileID: 8310868316618576341}
   checkRadius: 1
   onDeathVfx: {fileID: 6050052670458439437, guid: 42355473e5a8068498cb33fe2a173325, type: 3}
   whatIsGround:
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 4237698497570745180}
   - component: {fileID: 5717261585637246609}
   - component: {fileID: 3154914806985584547}
-  - component: {fileID: 6845715907907590822}
+  - component: {fileID: 8787565322315943439}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -264,7 +264,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6845715907907590822
+--- !u!114 &8787565322315943439
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -273,7 +273,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7772399437409905335}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b0446ed79fdc492438739a5df18c992d, type: 3}
+  m_Script: {fileID: 11500000, guid: e9df37a991021fd4db525c63771e5d8a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &8297787219272123315

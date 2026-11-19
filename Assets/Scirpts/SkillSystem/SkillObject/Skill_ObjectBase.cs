@@ -16,6 +16,7 @@ public class Skill_ObjectBase : MonoBehaviour
     protected DamageScaleData damageScale;
     protected ElementalType usedElement;
     protected bool targetGotHit;
+    protected Transform lastTarget;
 
     protected virtual void Awake()
     {
@@ -42,9 +43,12 @@ public class Skill_ObjectBase : MonoBehaviour
             
             if(attackData.element != ElementalType.None)
                 target.GetComponent<Entity_StatusHandler>().ApplyStatusEffect(attackData.element, attackData.effectData);
-            
-            if(targetGotHit)
+
+            if (targetGotHit)
+            {
+                lastTarget = target.transform;
                 Instantiate(onHitVfx, target.transform.position, Quaternion.identity);
+            }
             
             usedElement = attackData.element;
         }
