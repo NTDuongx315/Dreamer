@@ -48,9 +48,8 @@ public class Skill_ObjectSwordBounce : Skill_ObjectSword
 
     private void BounceToNextTarget()
     {
-        nextTarget = GetNextTarget();
         bounceCount--;
-        //Debug.Log("I did bounce at : " + nextTarget.gameObject.name + " : frame is - " + Time.frameCount);
+        nextTarget = GetNextTarget();
     }
 
 
@@ -74,7 +73,7 @@ public class Skill_ObjectSwordBounce : Skill_ObjectSword
     {
         List<Transform> validTarget = GetValidTargets();
 
-        int randomIndex = Random.Range(0,validTarget.Count);
+        int randomIndex = Random.Range(0, validTarget.Count);
 
         Transform nextTarget = validTarget[randomIndex];
         selectedBefore.Add(nextTarget);

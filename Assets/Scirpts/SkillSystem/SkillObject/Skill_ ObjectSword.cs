@@ -4,7 +4,6 @@ using UnityEngine;
 public class Skill_ObjectSword : Skill_ObjectBase
 {
     protected Skill_SwordThrow swordManager;
-    protected Rigidbody2D rb;
 
     protected Transform player;
     protected bool shouldComeBack;
@@ -22,7 +21,6 @@ public class Skill_ObjectSword : Skill_ObjectBase
     public virtual void SetupSword(Skill_SwordThrow swordManager, Vector2 direction)
     {
         player = swordManager.transform.root;
-        rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = direction;
         
         this.swordManager = swordManager;

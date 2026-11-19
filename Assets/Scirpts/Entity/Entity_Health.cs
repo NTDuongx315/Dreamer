@@ -31,15 +31,26 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         entity =  GetComponent<Entity>();
         healthBar = GetComponentInChildren<Slider>();
         entityStats = GetComponent<Entity_Stats>();
-        
+        SetupHealth();
+    }
+
+    private void SetupHealth()
+    {
+        if(entityStats == null) return;
         currentHealth = entityStats.GetMaxHealth();
         UpdateHealthBar();
-        
+
         //a function that call a method with the given repeat rate
         InvokeRepeating(nameof(RegenHealth), 0, regenInterval);
     }
 
-    private bool AttackEvaded() => Random.Range(0, 100) < entityStats.GetEvasion();
+    private bool AttackEvaded()
+    {
+        if(entityStats == null) return false;
+        else 
+            return Random.Range(0, 100) < entityStats.GetEvasion();  
+    } 
+        
 
     private void RegenHealth()
     {
@@ -75,7 +86,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         UpdateHealthBar();
     }        
 
-    private void Die()
+    protected virtual void Die()
     {
         isDead = true;
         entity.EntityDeath();
@@ -94,10 +105,10 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         Entity_Stats attackerStat = damageDealer.GetComponent<Entity_Stats>();
         float armorReduction = attackerStat != null ? attackerStat.getArmorReduction() : 0;
 
-        float mitigation = entityStats.GetArmorMitigation(armorReduction);
+        float mitigation = entityStats != null ? entityStats.GetArmorMitigation(armorReduction) : 0;
         float physicalDamage = damage * (1 - mitigation);
         
-        float resistance = entityStats.GetElementalResist(element);
+        float resistance = entityStats != null ? entityStats.GetElementalResist(element) : 0;
         float elementalDamageTaken = elementalDamage * (1 - resistance);
 
         TakeKnockback(damageDealer, physicalDamage);
@@ -126,5 +137,11 @@ public class Entity_Health : MonoBehaviour, IDamagAble
 
     private float CalculateDuration(float damage) =>
         isHeavyAttacking(damage) ? heavyKnockbackDuration : knockBackDuration;
-    private bool isHeavyAttacking(float damage) => damage / entityStats.GetMaxHealth() >= heavyAttackThreshold;
+
+    private bool isHeavyAttacking(float damage)
+    {
+        if (entityStats == null) return false;
+        else 
+            return damage / entityStats.GetMaxHealth() >= heavyAttackThreshold;
+    }
 }

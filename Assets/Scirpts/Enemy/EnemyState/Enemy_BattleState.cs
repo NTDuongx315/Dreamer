@@ -3,6 +3,7 @@ using UnityEngine;
 public class Enemy_BattleState : EnemyState
 {
     private Transform player;
+    private Transform lastTarget;
     private float lastTimeWasInBattle;
     public int tmp;
     public Enemy_BattleState(Enemy enemy, StateMachine stateMachine, string animBoolName) : base(enemy, stateMachine, animBoolName)
@@ -34,12 +35,28 @@ public class Enemy_BattleState : EnemyState
         base.Update();
 
         if (enemy.playerDetection())
+        {
+            UpdateTargetIfNeeded();
             UpdateAttackTimer();
+        }
 
         if (BattleTimeOver()) stateMachine.changeState(enemy.idleState);
         
         if (inAttackRange() && enemy.playerDetection()) stateMachine.changeState(enemy.attackState);
         else enemy.setVelocity(enemy.battleSpeed * directionPlayer(), rb.linearVelocity.y);
+    }
+
+    private void UpdateTargetIfNeeded()
+    {
+        if (!enemy.playerDetection()) return;
+        
+        Transform newTarget = enemy.playerDetection().transform;
+        
+        if (newTarget != lastTarget)
+        {
+            lastTarget = newTarget;
+            player = newTarget;
+        }
     }
 
     private void UpdateAttackTimer() => lastTimeWasInBattle = Time.time;

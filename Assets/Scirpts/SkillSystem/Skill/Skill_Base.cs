@@ -4,7 +4,6 @@ public class Skill_Base : MonoBehaviour
 {
     public Player_SkillManager skillManager { get; private set; }
     public Player player { get; private set; }
-    
     public DamageScaleData damageScaleData { get; private set; }
     
     [Header("General Details")] 

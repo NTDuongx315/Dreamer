@@ -69,11 +69,13 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
         foreach (var node in neededNodes) //search for parent node if it is unlocked or not
         {
+            if (node == null) continue;
             if (!node.isUnlocked) return false; //if the parent node is still lock so return false
         }
 
         foreach (var node in conflictNodes) //search for the other node with the same parent 
         {
+            if (node == null) continue;
             if(node.isUnlocked) return false; //if the other node is already unlocked so return false
         }
         
@@ -106,6 +108,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         foreach (var node in conflictNodes)
         {
+            if (node == null) continue;
             node.isLocked = true;
             node.LockChildNode();
         }
