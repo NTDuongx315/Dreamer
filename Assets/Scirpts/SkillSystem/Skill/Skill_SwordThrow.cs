@@ -66,6 +66,8 @@ public class Skill_SwordThrow : Skill_Base
         
         currentSword = newSword.GetComponent<Skill_ObjectSword>();
         currentSword.SetupSword(this, GetThrowPower());
+        
+        SetSkillOnCooldown();
     }
 
     private GameObject GetSwordPrefab()

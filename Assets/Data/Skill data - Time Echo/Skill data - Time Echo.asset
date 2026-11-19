@@ -12,9 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70b98bf15add5984cafec9755d8b4f22, type: 3}
   m_Name: Skill data - Time Echo
   m_EditorClassIdentifier: 
-  cost: 1
   name: Time Echo
   description: 'Create a time echo of self-player
 
     The echo distracts enemies'
   icon: {fileID: -1707743461, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  cost: 1
+  unlockbyDefault: 0
+  skillType: 0
+  upgradeData:
+    upgradeType: 0
+    cooldown: 6
+    damageScale:
+      physical: 1
+      element: 1
+      chillDuration: 3
+      chillSlowEffect: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      lightningDuration: 3
+      lightningDamageScale: 1
+      lightningCharge: 0.4

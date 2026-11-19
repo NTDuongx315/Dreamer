@@ -42,6 +42,7 @@ public class Skill_ObjectSword : Skill_ObjectBase
         
         if(distance < 0.3f)
             Destroy(gameObject);
+        
     }
 
     protected virtual void OnTriggerEnter2D(Collider2D collision)
