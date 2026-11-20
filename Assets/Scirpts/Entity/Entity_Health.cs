@@ -16,6 +16,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     [Header("Health Regen")] 
     [SerializeField] private float regenInterval = 1;
     [SerializeField] private bool canRegenHealth = true;
+    public float lastDamageTaken {get; private set;}
     
     [Header("On Damage KnockBack")]
     [SerializeField] private Vector2 knockbackPower = new Vector2(1.5f, 2.5f);
@@ -72,6 +73,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     
     public void ReduceHealth(float damage)
     {
+        if(isDead) return;
         entityVFX?.PlayOnDamageVFx();
         currentHealth -= damage;
         UpdateHealthBar();
@@ -113,6 +115,8 @@ public class Entity_Health : MonoBehaviour, IDamagAble
 
         TakeKnockback(damageDealer, physicalDamage);
         ReduceHealth(physicalDamage + elementalDamageTaken);
+        
+        lastDamageTaken = physicalDamage + elementalDamageTaken;
         
         return true;
     }

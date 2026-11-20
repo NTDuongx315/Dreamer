@@ -12,7 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70b98bf15add5984cafec9755d8b4f22, type: 3}
   m_Name: Skill data - Quick Think
   m_EditorClassIdentifier: 
-  cost: 3
   name: Quick Think
   description: neuron activation
   icon: {fileID: 5432139898559046189, guid: 95caf51252fc6b447bf418118922dd26, type: 3}
+  cost: 3
+  unlockbyDefault: 0
+  skillType: 1
+  upgradeData:
+    upgradeType: 21
+    cooldown: 0
+    damageScale:
+      physical: 1
+      element: 1
+      chillDuration: 3
+      chillSlowEffect: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      lightningDuration: 3
+      lightningDamageScale: 1
+      lightningCharge: 0.4

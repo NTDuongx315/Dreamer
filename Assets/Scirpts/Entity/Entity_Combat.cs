@@ -6,7 +6,7 @@ public class Entity_Combat : MonoBehaviour
     private Entity_VFX entityVFX;
     private Entity_Stats stat;
 
-    [SerializeField] private DamageScaleData basicScale;
+    public DamageScaleData basicScale;
     
     [Header("target detection")]
     [SerializeField] private Transform target;
@@ -38,7 +38,7 @@ public class Entity_Combat : MonoBehaviour
             bool targetGotHit = damagAble.TakeDamage(attackData.physicalDamage, attackData.elementalDamage, attackData.element , transform);
             
             if (attackData.element != ElementalType.None)
-                target.GetComponent<Entity_StatusHandler>().ApplyStatusEffect(attackData.element, attackData.effectData);
+                target.GetComponent<Entity_StatusHandler>()?.ApplyStatusEffect(attackData.element, attackData.effectData);
             
             if(targetGotHit)
                 entityVFX.CreateOnHitVfx(target.transform, attackData.isCrit, attackData.element);

@@ -34,9 +34,10 @@ public class Entity_VFX : MonoBehaviour
 
     public void PlayOnStatusVfx(float duration, ElementalType element)
     {
-        if (element == ElementalType.Ice) StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
-        if (element == ElementalType.Fire) StartCoroutine(PlayStatusVfxCo(duration, fireVfx));
-        if (element == ElementalType.Lightning) StartCoroutine(PlayStatusVfxCo(duration, lightningVfx));
+        if (statusVfxCo != null) StopCoroutine(statusVfxCo);
+        if (element == ElementalType.Ice) statusVfxCo = StartCoroutine(PlayStatusVfxCo(duration, chillVfx));
+        if (element == ElementalType.Fire) statusVfxCo = StartCoroutine(PlayStatusVfxCo(duration, fireVfx));
+        if (element == ElementalType.Lightning) statusVfxCo = StartCoroutine(PlayStatusVfxCo(duration, lightningVfx));
     }
 
     public void StopAllVfx()
@@ -94,9 +95,7 @@ public class Entity_VFX : MonoBehaviour
     public void PlayOnDamageVFx()
     {
         if(onDamageVfxCoroutine != null)
-        {
-            StopCoroutine(onDamageVfxCoroutine);
-        }
+            StopCoroutine(onDamageVfxCoroutine); // Only stop the damage flash, NOT the status VFX
 
         onDamageVfxCoroutine = StartCoroutine(OnDamageVFxCo());
     }

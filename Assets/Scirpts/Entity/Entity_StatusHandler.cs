@@ -24,10 +24,20 @@ public class Entity_StatusHandler : MonoBehaviour
         entityvfx = GetComponent<Entity_VFX>();
     }
 
+    public void RemoveAllNegativeEffects()
+    {
+        StopAllCoroutines();
+        currentEffect = ElementalType.None;
+        entityvfx.StopAllVfx();
+    }
+
     public void ApplyStatusEffect(ElementalType element, ElementalEffectData effectData)
     {
         if (element == ElementalType.Ice && CanBeApplied(ElementalType.Ice))
+        {
+            Debug.Log("appply the chill effect");
             AppliedChillEffect(effectData.chillDuration, effectData.chillSlowEffect);
+        }
         
         if (element == ElementalType.Fire && CanBeApplied(ElementalType.Fire))
             AppliedBurnEffect(effectData.burnDuration, effectData.burnDamage);
@@ -36,7 +46,7 @@ public class Entity_StatusHandler : MonoBehaviour
             AppliedLightningEffect(effectData.shockDuration, effectData.shockDamage, effectData.shockCharge);
     }
 
-    public void AppliedLightningEffect(float duration, float lightningDamage, float charge)
+    private void AppliedLightningEffect(float duration, float lightningDamage, float charge)
     {
         float lightningResistance = stats.GetElementalResist(ElementalType.Lightning);
         float reduceCharge = charge * (1 - lightningResistance);
@@ -55,7 +65,7 @@ public class Entity_StatusHandler : MonoBehaviour
 
     private void StopElectricityEffect()
     {
-        currentEffect = ElementalType.Lightning;
+        currentEffect = ElementalType.None; // Reset to None so new effects can be applied
         curCharge = 0;
         entityvfx.StopAllVfx();
     }
@@ -63,6 +73,7 @@ public class Entity_StatusHandler : MonoBehaviour
     private void ReadyToStrike(float lightningDamage)
     {
         Instantiate(lightningStrikeVfx, transform.position, Quaternion.identity);
+        Debug.Log("LIGHTNING STRIKEEEEEEEEEEEEE");
         entityHealth.ReduceHealth(lightningDamage);
     }
 
@@ -75,7 +86,7 @@ public class Entity_StatusHandler : MonoBehaviour
         StopElectricityEffect();
     }
 
-    public void AppliedBurnEffect(float duration, float fireDamage)
+    private void AppliedBurnEffect(float duration, float fireDamage)
     {
         float fireResistance = stats.GetElementalResist(ElementalType.Fire);
         float reduceDamage = fireDamage * (1 - fireResistance);
@@ -101,7 +112,7 @@ public class Entity_StatusHandler : MonoBehaviour
         currentEffect = ElementalType.None;
     }
 
-    public void AppliedChillEffect(float duration, float slowMultiplier)
+    private void AppliedChillEffect(float duration, float slowMultiplier)
     {
         float iceResistance = stats.GetElementalResist(ElementalType.Ice);
         float reduceDuration = duration * (1 - iceResistance);

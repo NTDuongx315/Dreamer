@@ -12,7 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70b98bf15add5984cafec9755d8b4f22, type: 3}
   m_Name: Skill data - Timeless Attack
   m_EditorClassIdentifier: 
-  cost: 2
   name: ' Timeless Attack'
   description: free 1 damage
   icon: {fileID: -1525415095, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  cost: 2
+  unlockbyDefault: 0
+  skillType: 1
+  upgradeData:
+    upgradeType: 16
+    cooldown: 0
+    damageScale:
+      physical: 1
+      element: 1
+      chillDuration: 3
+      chillSlowEffect: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      lightningDuration: 3
+      lightningDamageScale: 1
+      lightningCharge: 0.4

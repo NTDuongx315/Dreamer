@@ -19,9 +19,9 @@ MonoBehaviour:
   icon: {fileID: -1707743461, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   cost: 1
   unlockbyDefault: 0
-  skillType: 0
+  skillType: 1
   upgradeData:
-    upgradeType: 0
+    upgradeType: 15
     cooldown: 6
     damageScale:
       physical: 1

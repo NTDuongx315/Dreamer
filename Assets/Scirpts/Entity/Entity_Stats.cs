@@ -30,9 +30,7 @@ public class Entity_Stats : MonoBehaviour
         float totalEvasion = baseEvasion + bonusEvasion;
         float evasionCap = 75;
         
-        float finalEvasion = Math.Clamp(evasionCap, 0, totalEvasion); //pass the value evasionCap,
-        //the function Clamp() will return evasionCap if its value is in range 0->totalEvasion;
-        //if it is greater than totalEvasion then return totalEvasion, if less than 0 then return 0.
+        float finalEvasion = Math.Clamp(totalEvasion, 0, evasionCap);
         return finalEvasion;
     }
     
@@ -103,7 +101,7 @@ public class Entity_Stats : MonoBehaviour
         float mitigation = effectiveArmor / (effectiveArmor + 100);
         float mitigationCap = .85f;
         
-        float finalArmor = Math.Clamp(mitigationCap, 0, mitigation);
+        float finalArmor = Math.Clamp(mitigation, 0, mitigationCap);
         return finalArmor;
     }
     public float getArmorReduction()
@@ -134,7 +132,7 @@ public class Entity_Stats : MonoBehaviour
         float resistanceCap = 75f;
         
         float finalResistance = Mathf.Clamp(resistance, 0, resistanceCap);
-        return finalResistance;
+        return finalResistance / 100f; // Convert percentage to 0-1 multiplier
     }
 
     public Stat GetStatByType(StatType type)

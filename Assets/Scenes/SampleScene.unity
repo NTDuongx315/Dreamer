@@ -1103,7 +1103,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 5}
+  m_SizeDelta: {x: 203, y: 5}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &141879173
 MonoBehaviour:
@@ -2298,11 +2298,11 @@ RectTransform:
   m_Children:
   - {fileID: 1206718761}
   - {fileID: 850557061}
+  - {fileID: 1236860731}
   - {fileID: 492667998}
+  - {fileID: 769453093}
   - {fileID: 608338221}
   - {fileID: 1997160396}
-  - {fileID: 769453093}
-  - {fileID: 1236860731}
   m_Father: {fileID: 1525023107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2584,7 +2584,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 204, y: 5}
+  m_SizeDelta: {x: 0, y: 5}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &356384635
 MonoBehaviour:
@@ -2956,8 +2956,8 @@ RectTransform:
   - {fileID: 1484879765}
   - {fileID: 260779327}
   - {fileID: 18482668}
-  - {fileID: 484428551}
   - {fileID: 1391271551}
+  - {fileID: 484428551}
   m_Father: {fileID: 1525023107}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3645,12 +3645,12 @@ MonoBehaviour:
   - {fileID: 633096006}
   - {fileID: 2036868664}
   details:
-  - childNode: {fileID: 769453094}
-    direction: 3
+  - childNode: {fileID: 0}
+    direction: 8
     length: 216
     rotation: -50
-  - childNode: {fileID: 1236860730}
-    direction: 1
+  - childNode: {fileID: 0}
+    direction: 8
     length: 204
     rotation: -16.9
 --- !u!114 &492667997
@@ -3666,9 +3666,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   neededNodes:
-  - {fileID: 1206718762}
+  - {fileID: 1236860729}
   conflictNodes:
-  - {fileID: 850557063}
+  - {fileID: 769453095}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 1ef41464b3d7e724cba88e080dcae4d3, type: 2}
@@ -3696,7 +3696,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -276.41748, y: 142.41748}
+  m_AnchoredPosition: {x: -350.78418, y: -28.614258}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &497015431
@@ -6465,7 +6465,7 @@ RectTransform:
   m_Father: {fileID: 1958149644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -0.000015258789, y: 0}
   m_SizeDelta: {x: -0.000045776, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -6545,7 +6545,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -139.18237, y: -21.133057}
+  m_AnchoredPosition: {x: -162.27686, y: -22.422424}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &769453094
@@ -6585,9 +6585,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   neededNodes:
-  - {fileID: 492667997}
-  conflictNodes:
   - {fileID: 1236860729}
+  conflictNodes:
+  - {fileID: 492667997}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 2ea27463ea8dab340b9afbdded23443e, type: 2}
@@ -6994,12 +6994,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillType: 1
-  upgradeType: 18
+  upgradeType: 20
   cooldown: 6
   timeEchoPrefab: {fileID: 4664525958399286031, guid: 2a544443dcd0cbc45837013700a6185c, type: 3}
   timeEchoDuration: 4
   maxAttack: 3
   duplicateChance: 1
+  damagePercentHeal: 0.3
+  cooldownReducedInSeconds: 0
 --- !u!1 &850557060
 GameObject:
   m_ObjectHideFlags: 0
@@ -7080,7 +7082,7 @@ MonoBehaviour:
   neededNodes:
   - {fileID: 1206718762}
   conflictNodes:
-  - {fileID: 492667997}
+  - {fileID: 1236860729}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 87ae8b2b4c9abb94d8424f39a58b5ea4, type: 2}
@@ -7817,7 +7819,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &988532896
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9428,7 +9430,7 @@ MonoBehaviour:
     physical: 1
     element: 1
     chillDuration: 3
-    chillSlowEffect: 0.2
+    chillSlowEffect: 0.5
     burnDuration: 3
     burnDamageScale: 1
     lightningDuration: 3
@@ -9480,10 +9482,10 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     fireDamage:
-      baseValue: 0
+      baseValue: 60
       mods: []
     lightningDamage:
-      baseValue: 50
+      baseValue: 0
       mods: []
   deffense:
     armor:
@@ -10157,7 +10159,7 @@ MonoBehaviour:
     direction: 4
     length: 190
     rotation: 0
-  - childNode: {fileID: 492667996}
+  - childNode: {fileID: 1236860730}
     direction: 5
     length: 190
     rotation: 0
@@ -10244,9 +10246,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   neededNodes:
-  - {fileID: 492667997}
+  - {fileID: 1206718762}
   conflictNodes:
-  - {fileID: 769453095}
+  - {fileID: 850557063}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: b08904929fd75bd4a862f406f7de81a9, type: 2}
@@ -10270,14 +10272,14 @@ MonoBehaviour:
   - {fileID: 1640830150}
   - {fileID: 1324736064}
   details:
-  - childNode: {fileID: 0}
-    direction: 8
-    length: 190
-    rotation: 0
-  - childNode: {fileID: 0}
-    direction: 8
-    length: 159
-    rotation: 0
+  - childNode: {fileID: 492667996}
+    direction: 4
+    length: 189
+    rotation: 21.5
+  - childNode: {fileID: 769453094}
+    direction: 5
+    length: 203
+    rotation: -10.3
 --- !u!224 &1236860731
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10298,7 +10300,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -334.9939, y: -50.380493}
+  m_AnchoredPosition: {x: -276.41748, y: 142.41748}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1242008048
@@ -10852,7 +10854,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 5}
+  m_SizeDelta: {x: 189, y: 5}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1311423102
 MonoBehaviour:
@@ -11006,7 +11008,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1324736063}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.46406922, w: 0.88579893}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -15230,7 +15232,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 216, y: 5}
+  m_SizeDelta: {x: 0, y: 5}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1602268669
 MonoBehaviour:
@@ -15546,7 +15548,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1640830149}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.8362861, w: 0.54829323}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -18355,7 +18357,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2036868663}
-  m_LocalRotation: {x: 0, y: 0, z: -0.80333745, w: 0.5955241}
+  m_LocalRotation: {x: 0, y: 0, z: -0.14694628, w: 0.9891445}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -19534,7 +19536,7 @@ MonoBehaviour:
     physical: 1
     element: 1
     chillDuration: 3
-    chillSlowEffect: 0.2
+    chillSlowEffect: 0.5
     burnDuration: 3
     burnDamageScale: 1
     lightningDuration: 3
@@ -19631,7 +19633,7 @@ MonoBehaviour:
       baseValue: 1
       mods: []
     damage:
-      baseValue: 40
+      baseValue: 100
       mods: []
     critDamage:
       baseValue: 150
@@ -19646,10 +19648,10 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     fireDamage:
-      baseValue: 0
+      baseValue: 80
       mods: []
     lightningDamage:
-      baseValue: 0
+      baseValue: 60
       mods: []
   deffense:
     armor:
@@ -19665,7 +19667,7 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     lightningResist:
-      baseValue: 0
+      baseValue: 50
       mods: []
   major:
     strength:
@@ -19901,7 +19903,7 @@ MonoBehaviour:
   groundCheck: {fileID: 8889901440622518895}
   primaryWallCheck: {fileID: 3250754380399854712}
   secondaryWallCheck: {fileID: 3250754380399854712}
-  battleSpeed: 0
+  battleSpeed: 3
   attackDistance: 2
   battleTimeDurration: 5
   minRetreatDistance: 1.4
@@ -19909,7 +19911,7 @@ MonoBehaviour:
   stunDuration: 1
   stunVelocity: {x: 5, y: 5}
   canBeStun: 0
-  moveSpeed: 0
+  moveSpeed: 1.4
   idleTimer: 2
   animSpeed: 1
   whatIsPlayer:
@@ -19951,7 +19953,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!61 &4063315884579328634
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -20381,7 +20383,7 @@ RectTransform:
   m_Father: {fileID: 5647964320264562448}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -0.0001373291, y: 0}
   m_SizeDelta: {x: -0.000015259, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
