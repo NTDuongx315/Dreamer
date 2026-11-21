@@ -29,7 +29,15 @@ public abstract class PlayerState : EntityState //how EACH state behave
             skillManager.dash.SetSkillOnCooldown();
             stateMachine.changeState(player.dashState);
         }
-        // if(input.Player.Attack.WasPressedThisFrame()) stateMachine.changeState((player.basicAttackState));
+
+        if (input.Player.DomainExpansion.WasPressedThisFrame() && skillManager.domainExpansion.CanUseSkill())
+        {
+            if (skillManager.domainExpansion.InstantDomain())
+                skillManager.domainExpansion.CreateDomain();
+            else 
+                stateMachine.changeState(player.domainExpansionState);
+            skillManager.domainExpansion.SetSkillOnCooldown();
+        }       
     }
 
     public override void UpdateAnimationParameters()

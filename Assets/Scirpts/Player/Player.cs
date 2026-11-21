@@ -25,6 +25,7 @@ public class Player : Entity
     public PlayerDeathState deathState { get; private set; }
     public Player_ParryState parryState { get; private set; }
     public Player_SwordThrowState  swordThrowState { get; private set; }
+    public Player_DomainExpansionState  domainExpansionState { get; private set; }
     
     #endregion
     
@@ -34,6 +35,10 @@ public class Player : Entity
     public float attackVelocityDuration = 0.1f;
     public float comboResetTime = 0.5f;
     private Coroutine queueAttackCo;
+
+    [Header("Ultimate Ability Details")] 
+    public float riseSpeed = .3f;
+    public float riseDistance = 3;
 
     [Header("Movement deatails")] 
     public float moveSpeed;
@@ -80,6 +85,7 @@ public class Player : Entity
         deathState = new PlayerDeathState(this, stateMachine, "dead");
         parryState = new Player_ParryState(this, stateMachine, "counter");
         swordThrowState = new Player_SwordThrowState(this,  stateMachine, "swordThrow");
+        domainExpansionState = new Player_DomainExpansionState(this, stateMachine, "jumpFall");
     }
     
     protected override IEnumerator EntitySlowDownCo(float duration, float slowMultiplier)
