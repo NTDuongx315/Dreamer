@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Skill_DomainExpansion : Skill_Base
 {
+    [SerializeField] private GameObject domainPrefab;
+    
     public bool InstantDomain()
     {
         return upgradeType != SkillUpgradeType.Domain_EchoSpam
@@ -12,6 +14,7 @@ public class Skill_DomainExpansion : Skill_Base
     
     public void CreateDomain()
     {
-        Debug.Log("create domain");
+        GameObject domain = Instantiate(domainPrefab,transform.position,Quaternion.identity);
+        domain.GetComponent<Skill_ObjectDomainExpansion>().SetupDomain(this);
     }
 }
