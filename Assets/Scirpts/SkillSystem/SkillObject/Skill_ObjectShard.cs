@@ -18,9 +18,9 @@ public class Skill_ObjectShard : Skill_ObjectBase
 
     //on the Update we have the basic movement of where the shard would go whihc is toward to the target but target is still unknown
     // so we make this function.
-    public void MoveTowardsClosestTarget(float speed)
+    public void MoveTowardsClosestTarget(float speed, Transform newTarget = null)
     {
-        target = FindClosestTarget();
+        target = newTarget == null ? FindClosestTarget() : newTarget;
         this.speed = speed;
     }
 
@@ -33,15 +33,15 @@ public class Skill_ObjectShard : Skill_ObjectBase
         Invoke(nameof(Explode), shard.GetDetonateTime());
     }
 
-    public void SetUpShard(Skill_Shard shard, float detonateTime, bool canMove, float shardSpeed)
+    public void SetUpShard(Skill_Shard shard, float detonateTime, bool canMove, float shardSpeed, Transform target = null)
     {
         this.shardManage = shard;
         playerStats = shard.player.stat;
         damageScale = shard.damageScaleData;
         
         Invoke(nameof(Explode), detonateTime);
-        
-        if(canMove) MoveTowardsClosestTarget(shardSpeed);
+
+        if (canMove) MoveTowardsClosestTarget(shardSpeed, target);
     }
     
     public void Explode()

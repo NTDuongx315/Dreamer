@@ -133,12 +133,19 @@ public class Skill_Shard : Skill_Base
             currentShard.onExplode += ForceCoolDown;
     }
     
-    public void CreateRawShard()
+    public void CreateRawShard(Transform target = null, bool shardCanMove = false)
     {
-        bool canMove = Unlocked(SkillUpgradeType.Shard_MoveToEnemy) || Unlocked(SkillUpgradeType.Shard_Multicast);
+        bool canMove = shardCanMove != false
+            ? shardCanMove
+            : Unlocked(SkillUpgradeType.Shard_MoveToEnemy) || Unlocked(SkillUpgradeType.Shard_Multicast);
         
         GameObject shard = Instantiate(shardPrefab, transform.position, Quaternion.identity);
-        shard.GetComponent<Skill_ObjectShard>().SetUpShard(this, detonateTime, canMove, speed);
+        shard.GetComponent<Skill_ObjectShard>().SetUpShard(this, detonateTime, canMove, speed, target);
+    }
+
+    public void CreateDomainShard(Transform target)
+    {
+        
     }
 
     public float GetDetonateTime()

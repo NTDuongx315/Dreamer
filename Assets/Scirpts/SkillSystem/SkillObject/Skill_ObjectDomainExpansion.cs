@@ -40,8 +40,12 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
 
         if (shouldCHangeScale) //a function that helps reach the target value by some small transition(shrink up and down) 
             transform.localScale = Vector3.Lerp(transform.localScale, targetScale, expandSpeed * Time.deltaTime);
-        if(isShrinking && sizeDiffer < .1f)
+        
+        if (isShrinking && sizeDiffer < .1f)
+        {
+            domainManager.ClearTarget();
             Destroy(gameObject);
+        }
     }
 
     private void ShrinkDomain()
@@ -54,6 +58,8 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
         Enemy enemy = collision.GetComponent<Enemy>();
 
         if (enemy == null) return;
+        
+        domainManager.AddTarget(enemy);
         enemy.EntitySlowDown(domainDuration, slowdownPercent, true);
     }
 
@@ -65,5 +71,4 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
         
         enemy.StopSlowDown();
     }
-    
 }

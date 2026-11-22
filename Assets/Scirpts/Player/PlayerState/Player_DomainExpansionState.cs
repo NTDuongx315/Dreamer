@@ -31,8 +31,13 @@ public class Player_DomainExpansionState : PlayerState
 
         if (isLevitating)
         {
+            skillManager.domainExpansion.DoSpellCast();
+
             if (stateTimer < 0)
             {
+                // rb.simulated = true;
+                isLevitating = false;
+                rb.gravityScale = originalGravity;
                 stateMachine.changeState(player.fallState);
             }
         }
@@ -43,8 +48,9 @@ public class Player_DomainExpansionState : PlayerState
         isLevitating = true;
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = 0;
-
-        stateTimer = 2;
+        // rb.simulated = false;
+        
+        stateTimer = skillManager.domainExpansion.GetDomainDuration();
 
         if (!creatingDomain)
         {
@@ -56,8 +62,6 @@ public class Player_DomainExpansionState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        rb.gravityScale = originalGravity;
-        isLevitating = false;
         creatingDomain = false;
     }
 
