@@ -25,7 +25,7 @@ public class Enemy_BattleState : EnemyState
         
         if (shouldRetreat())
         {
-            rb.linearVelocity = new Vector2(enemy.retreatVelocity.x * -directionPlayer(), enemy.retreatVelocity.y);
+            rb.linearVelocity = new Vector2(enemy.retreatVelocity.x * enemy.activeSlowMultiplier * -directionPlayer(), enemy.retreatVelocity.y);
             enemy.HandleFlip(directionPlayer());
         }
     }
@@ -43,7 +43,7 @@ public class Enemy_BattleState : EnemyState
         if (BattleTimeOver()) stateMachine.changeState(enemy.idleState);
         
         if (inAttackRange() && enemy.playerDetection()) stateMachine.changeState(enemy.attackState);
-        else enemy.setVelocity(enemy.battleSpeed * directionPlayer(), rb.linearVelocity.y);
+        else enemy.setVelocity(enemy.GetBattleMoveSpeed() * directionPlayer(), rb.linearVelocity.y);
     }
 
     private void UpdateTargetIfNeeded()

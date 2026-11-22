@@ -7019,6 +7019,12 @@ MonoBehaviour:
   upgradeType: 22
   cooldown: 0
   domainPrefab: {fileID: 9045087985570316289, guid: 64b78ceecb027a5478d536a26985379f, type: 3}
+  slowDownPercent: 0.8
+  slowdownDuration: 5
+  spellCastingDomainSlowDownPercent: 1
+  spellCastingDuration: 8
+  maxScale: 13
+  expandSpeed: 3
 --- !u!1 &850557060
 GameObject:
   m_ObjectHideFlags: 0
@@ -19667,10 +19673,10 @@ MonoBehaviour:
       baseValue: 0
       mods: []
     fireDamage:
-      baseValue: 80
+      baseValue: 0
       mods: []
     lightningDamage:
-      baseValue: 60
+      baseValue: 0
       mods: []
   deffense:
     armor:
@@ -20141,7 +20147,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &5143306777019428735
 GameObject:
   m_ObjectHideFlags: 0

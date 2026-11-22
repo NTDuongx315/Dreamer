@@ -4,6 +4,32 @@ public class Skill_DomainExpansion : Skill_Base
 {
     [SerializeField] private GameObject domainPrefab;
     
+    [Header("Slowing Down Upgrade")]
+    [SerializeField] private float slowDownPercent = .8f;
+    [SerializeField] private float slowdownDuration = 5;
+
+    [Header("Spell Cast")] 
+    [SerializeField] private float spellCastingDomainSlowDownPercent = 1;
+    [SerializeField] private float spellCastingDuration = 8;
+     
+    [Header("Domain Deatials")]
+    public float maxScale = 13;
+    public float expandSpeed = 3;
+
+    public float GetDomainDuration()
+    {
+        if (upgradeType == SkillUpgradeType.Domain_SlowingDown)
+            return slowdownDuration;
+        else return spellCastingDuration;
+    }
+
+    public float GetSlowDownPercent()
+    {
+        if (upgradeType == SkillUpgradeType.Domain_SlowingDown)
+            return slowDownPercent;
+        else return spellCastingDomainSlowDownPercent;
+    }
+    
     public bool InstantDomain()
     {
         return upgradeType != SkillUpgradeType.Domain_EchoSpam

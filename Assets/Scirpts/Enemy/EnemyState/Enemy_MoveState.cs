@@ -16,7 +16,7 @@ public class Enemy_MoveState : Enemy_GroundState
     public override void Update()
     {
         base.Update();
-        enemy.setVelocity(enemy.moveSpeed * enemy.facingDir, rb.linearVelocity.y);
+        enemy.setVelocity(enemy.GetMoveSpeed() * enemy.facingDir, rb.linearVelocity.y);
         
         if(!enemy.GroundDectected || enemy.wallDectected)
         {

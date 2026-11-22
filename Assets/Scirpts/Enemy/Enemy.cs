@@ -34,24 +34,27 @@ public class Enemy : Entity
     [SerializeField] private Transform playerCheck;
     [SerializeField] private float playerCheckDistance;
     public Transform player {get; private set;}
+    public float activeSlowMultiplier { get; private set; } = 1;
 
+    public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
+    public float GetBattleMoveSpeed() => battleSpeed * activeSlowMultiplier;
+    
     protected override IEnumerator EntitySlowDownCo(float duration, float slowMultiplier)
     { 
-        float originalMoveSpeed = moveSpeed;
-        float originalAnimSpeed = anim.speed;
-        float originalBattleSpeed = battleSpeed;
+        activeSlowMultiplier = 1 - slowMultiplier;
         
-        float speedMultiplier = 1 - slowMultiplier;
-        
-        moveSpeed = originalMoveSpeed * speedMultiplier;
-        anim.speed = originalAnimSpeed * speedMultiplier;
-        battleSpeed = originalBattleSpeed * speedMultiplier;
+        anim.speed = anim.speed * activeSlowMultiplier;
         
         yield return new WaitForSeconds(duration);
-        
-        moveSpeed = originalMoveSpeed;
-        anim.speed = originalAnimSpeed;
-        battleSpeed = originalBattleSpeed;
+
+        StopSlowDown();
+    }
+
+    public override void StopSlowDown()
+    {
+        base.StopSlowDown();
+        activeSlowMultiplier = 1;
+        anim.speed = 1;
     }
 
     public void EnableCounterWindow(bool varEnable) => canBeStun = varEnable;

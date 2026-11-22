@@ -1,14 +1,14 @@
 using System;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Skill_ObjectDomainExpansion : Skill_ObjectBase
 {
     private Skill_DomainExpansion domainManager;
-    private float maxScale = 15;
     private float expandSpeed = 2;
-    private float domainDuration = 5;
-    private float slowdownPercent = .9f;
+    private float slowdownPercent;
+    private float domainDuration;
 
     private Vector3 targetScale;
     private bool isShrinking;
@@ -17,6 +17,11 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
     public void SetupDomain(Skill_DomainExpansion domainManager)
     {
         this.domainManager = domainManager;
+
+        domainDuration = domainManager.GetDomainDuration();
+        slowdownPercent = domainManager.GetSlowDownPercent();
+        float maxScale = domainManager.maxScale;
+        expandSpeed = domainManager.expandSpeed;
         
         targetScale = Vector3.one * maxScale;
         Invoke(nameof(ShrinkDomain), domainDuration);
@@ -43,4 +48,22 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
     {
         targetScale = Vector3.zero;
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Enemy enemy = collision.GetComponent<Enemy>();
+
+        if (enemy == null) return;
+        enemy.EntitySlowDown(domainDuration, slowdownPercent, true);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        Enemy enemy = collision.GetComponent<Enemy>();
+
+        if (enemy == null) return;
+        
+        enemy.StopSlowDown();
+    }
+    
 }

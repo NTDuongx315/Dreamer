@@ -58,15 +58,26 @@ public class Entity : MonoBehaviour
         
     }
 
-    public virtual void EntitySlowDown(float duration, float slowMultiplier)
+    public virtual void EntitySlowDown(float duration, float slowMultiplier, bool canBeOverride = false)
     {
-        if(slowDownCo != null) StopCoroutine(slowDownCo);
+        if(slowDownCo != null)
+        {
+            if (canBeOverride)
+                StopCoroutine(slowDownCo);
+            else
+                return;
+        }
         slowDownCo = StartCoroutine(EntitySlowDownCo(duration, slowMultiplier));
     }
 
     protected virtual IEnumerator EntitySlowDownCo(float duration, float slowMultiplier)
     {
         yield return null;
+    }
+
+    public virtual void StopSlowDown()
+    {
+        slowDownCo = null;
     }
 
     public void ReceiveKnockback(Vector2 knockback, float knockbackDuration)
