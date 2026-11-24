@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Enemy : Entity
 {
+    public Enemy_Health health {get; private set;}
     public Enemy_IdleState idleState;
     public Enemy_MoveState moveState;
     public Enemy_AttackState attackState;
@@ -38,7 +39,13 @@ public class Enemy : Entity
 
     public float GetMoveSpeed() => moveSpeed * activeSlowMultiplier;
     public float GetBattleMoveSpeed() => battleSpeed * activeSlowMultiplier;
-    
+
+    protected override void Awake()
+    {
+        base.Awake();
+        health = GetComponent<Enemy_Health>();
+    }
+
     protected override IEnumerator EntitySlowDownCo(float duration, float slowMultiplier)
     { 
         activeSlowMultiplier = 1 - slowMultiplier;

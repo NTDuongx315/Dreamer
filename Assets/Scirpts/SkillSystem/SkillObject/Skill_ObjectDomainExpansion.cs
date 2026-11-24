@@ -1,6 +1,3 @@
-using System;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Skill_ObjectDomainExpansion : Skill_ObjectBase
@@ -12,7 +9,6 @@ public class Skill_ObjectDomainExpansion : Skill_ObjectBase
 
     private Vector3 targetScale;
     private bool isShrinking;
-    // private Transform[] targets;
 
     public void SetupDomain(Skill_DomainExpansion domainManager)
     {

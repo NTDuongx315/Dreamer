@@ -34,8 +34,9 @@ public abstract class PlayerState : EntityState //how EACH state behave
         {
             if (skillManager.domainExpansion.InstantDomain())
                 skillManager.domainExpansion.CreateDomain();
-            else 
+            else
                 stateMachine.changeState(player.domainExpansionState);
+            
             skillManager.domainExpansion.SetSkillOnCooldown();
         }       
     }
@@ -48,9 +49,15 @@ public abstract class PlayerState : EntityState //how EACH state behave
 
     private bool CanDash()
     {
-        if(skillManager.dash.CanUseSkill() == false) return false;
-        if(player.wallDectected) return false;
-        if(stateMachine.currentState == player.dashState) return false;
+        if(skillManager.dash.CanUseSkill() == false) 
+            return false;
+        
+        if(player.wallDectected) 
+            return false;
+        
+        if(stateMachine.currentState == player.dashState || stateMachine.currentState == player.domainExpansionState) 
+            return false;
+        
         return true;
     }
 }

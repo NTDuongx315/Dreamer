@@ -17,10 +17,10 @@ public class Skill_ObjectTimeEcho : Skill_ObjectBase
     
     public int maxAttack { get; private set; }
 
-    public void SetupTimeEcho(Skill_TimeEcho echoManager)
+    public void SetupTimeEcho(Skill_TimeEcho echoManager, bool forceAttack = false)
     {
         this.echoManager = echoManager;
-        maxAttack = echoManager.GetMaxAttack();
+        maxAttack = forceAttack ? 1 : echoManager.GetMaxAttack();
         playerStats = echoManager.player.stat;
         damageScale = echoManager.damageScaleData;
         playerTransform = echoManager.transform.root;

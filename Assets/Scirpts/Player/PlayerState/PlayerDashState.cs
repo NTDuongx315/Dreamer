@@ -21,6 +21,8 @@ public class PLayerDashState : PlayerState
         
         originalGravity = rb.gravityScale;
         rb.gravityScale = 0;
+        
+        player.health.SetCanTakeDamage(false);
     }
 
     public override void Update()
@@ -45,6 +47,8 @@ public class PLayerDashState : PlayerState
         
         player.setVelocity(0, 0);
         rb.gravityScale = originalGravity;
+        
+        player.health.SetCanTakeDamage(true);
     }
 
     private void dashToWallSlide()

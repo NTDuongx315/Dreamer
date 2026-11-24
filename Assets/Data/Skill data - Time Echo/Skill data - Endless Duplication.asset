@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Endless Duplication
   description: srviuebhgrg
-  icon: {fileID: -4006993997943627447, guid: 59c0e3b3fcb702948b05802ca38efc04, type: 3}
+  icon: {fileID: -4927169110852088102, guid: 47d7e9ce3db5fb34a9b5dbf3b149bb19, type: 3}
   cost: 4
   unlockbyDefault: 0
   skillType: 1

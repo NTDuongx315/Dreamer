@@ -30,6 +30,7 @@ public class Skill_Base : MonoBehaviour
         upgradeType = upgrade.upgradeType; //assign upgrade to the skillUpgradeType
         cooldown = upgrade.cooldown;
         damageScaleData = upgrade.damageScale;
+        ResetCooldown();
     }
 
     public virtual bool CanUseSkill()
@@ -49,5 +50,5 @@ public class Skill_Base : MonoBehaviour
     // and you consider a function where each hit the enemy will reduce the cooldown time by 0.3 second so the 0.3
     // is what cooldownReduction.
     public void ReduceCooldownBy(float cooldownReduction) => lastTimeUsed = lastTimeUsed + cooldownReduction;
-    public void ResetCooldown() => lastTimeUsed = Time.time;
+    public void ResetCooldown() => lastTimeUsed = Time.time - cooldown;
 }

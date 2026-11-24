@@ -21,6 +21,7 @@ public class Player_DomainExpansionState : PlayerState
         finalRiseDistance = GetMaxRisingDistance();
         
         player.setVelocity(0, player.riseSpeed);
+        player.health.SetCanTakeDamage(false);
     }
 
     public override void Update()
@@ -35,7 +36,6 @@ public class Player_DomainExpansionState : PlayerState
 
             if (stateTimer < 0)
             {
-                // rb.simulated = true;
                 isLevitating = false;
                 rb.gravityScale = originalGravity;
                 stateMachine.changeState(player.fallState);
@@ -48,7 +48,6 @@ public class Player_DomainExpansionState : PlayerState
         isLevitating = true;
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = 0;
-        // rb.simulated = false;
         
         stateTimer = skillManager.domainExpansion.GetDomainDuration();
 
@@ -63,6 +62,7 @@ public class Player_DomainExpansionState : PlayerState
     {
         base.Exit();
         creatingDomain = false;
+        player.health.SetCanTakeDamage(true);
     }
 
     private float GetMaxRisingDistance()

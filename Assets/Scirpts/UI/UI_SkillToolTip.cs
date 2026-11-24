@@ -10,6 +10,7 @@ public class UI_SkillToolTip : UI_Tooltip
         
     [SerializeField] private TextMeshProUGUI skillname;
     [SerializeField] private TextMeshProUGUI skilldescription;
+    [SerializeField] private TextMeshProUGUI skillCooldown;
     [SerializeField] private TextMeshProUGUI skillRequirement;
 
     [Space] 
@@ -58,6 +59,7 @@ public class UI_SkillToolTip : UI_Tooltip
         if (!show) return;
         skillname.text = node.skillData.name;
         skilldescription.text = node.skillData.description;
+        skillCooldown.text = "Cooldown: " + node.skillData.upgradeData.cooldown + "s";
         
         string skillLockedText = $"<color={importantnfoHex}> {lockedSkillText} </color>";
         string requirements = node.isLocked? skillLockedText: GetRequirements(node.skillData.cost, node.neededNodes, node.conflictNodes);

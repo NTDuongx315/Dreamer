@@ -26,6 +26,6 @@ public class Skill_Dash : Skill_Base
 
     private void CreateClone()
     {
-        Debug.Log("create clone");
+        skillManager.timeEcho.CreateTimeEcho();
     }
 }

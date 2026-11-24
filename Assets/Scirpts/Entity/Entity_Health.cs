@@ -11,8 +11,9 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     private Entity_Stats entityStats;
     
     [SerializeField] protected float currentHealth;
-    [SerializeField] protected bool isDead;
-
+    public bool isDead { get; private set; }
+    protected bool canTakeDamage = true;
+    
     [Header("Health Regen")] 
     [SerializeField] private float regenInterval = 1;
     [SerializeField] private bool canRegenHealth = true;
@@ -101,7 +102,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     }
     public virtual bool TakeDamage(float damage, float elementalDamage, ElementalType element, Transform damageDealer)
     {
-        if (isDead) return false;
+        if (isDead || !canTakeDamage) return false;
         if (AttackEvaded()) return false;
         
         Entity_Stats attackerStat = damageDealer.GetComponent<Entity_Stats>();
@@ -120,6 +121,8 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         
         return true;
     }
+
+    public void SetCanTakeDamage(bool canTakeDamage) => this.canTakeDamage = canTakeDamage;
 
     private void TakeKnockback(Transform damageDealer, float finalDamage)
     {
