@@ -7909,8 +7909,8 @@ MonoBehaviour:
   slowDownPercent: 0.8
   slowdownDuration: 5
   shardToCast: 10
-  shardCastDomainSlow: 0
-  shardCastingDuration: 0
+  shardCastDomainSlow: 1
+  shardCastingDuration: 5
   echoesCast: 8
   echoCastDomainSlow: 1
   echoCastingDuration: 6
@@ -7972,7 +7972,6 @@ MonoBehaviour:
   treeConnections:
   - {fileID: 1409047280}
   - {fileID: 1482402847}
-  - {fileID: 199763264}
   details:
   - childNode: {fileID: 899186333}
     direction: 4

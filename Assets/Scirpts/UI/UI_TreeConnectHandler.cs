@@ -43,7 +43,6 @@ public class UI_TreeConnectHandler : MonoBehaviour
         
         if (details.Length != treeConnections.Length)
         {
-            Debug.Log("amount of details should be same as amount of connection" + gameObject.name);
             return;
         }
         
