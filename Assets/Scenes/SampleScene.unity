@@ -10880,6 +10880,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1169564282}
+  - component: {fileID: 1169564293}
   - component: {fileID: 1169564290}
   - component: {fileID: 1169564289}
   - component: {fileID: 1169564281}
@@ -11198,6 +11199,20 @@ MonoBehaviour:
   lightningVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   imageEchoInterval: 0.07
   imageEchoPrefab: {fileID: 4754391958853031695, guid: 42859b22dd1f07943a97b3bb9a1206b3, type: 3}
+--- !u!114 &1169564293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169564280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38a19dab5cdb0894583340d758e3b103, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxInventorySlots: 10
+  itemsList: []
 --- !u!1 &1177898141
 GameObject:
   m_ObjectHideFlags: 0
