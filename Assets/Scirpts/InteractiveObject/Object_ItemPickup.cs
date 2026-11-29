@@ -19,10 +19,10 @@ public class Object_ItemPickup : MonoBehaviour
     {
         if (itemData == null)
             return;
-        
-        sr=GetComponent<SpriteRenderer>();
+
+        sr = GetComponent<SpriteRenderer>();
         sr.sprite = itemData.spriteIcon;
-        gameObject.name = "Object_ItemPickup - " + itemData.name;
+        gameObject.name = "Object_ItemPickup - " + itemData.itemName;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

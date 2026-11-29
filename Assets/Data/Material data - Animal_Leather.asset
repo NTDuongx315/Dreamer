@@ -15,3 +15,4 @@ MonoBehaviour:
   itemName: Leather
   spriteIcon: {fileID: -881439059, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0
+  maxStackSize: 2

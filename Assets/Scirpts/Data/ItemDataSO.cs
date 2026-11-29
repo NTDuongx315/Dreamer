@@ -7,4 +7,6 @@ public class ItemDataSO : ScriptableObject
     public string itemName;
     public Sprite spriteIcon;
     public ItemType itemType;
+    
+    public int maxStackSize = 1;
 }
