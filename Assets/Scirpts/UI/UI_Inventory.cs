@@ -5,14 +5,42 @@ using UnityEngine;
 public class UI_Inventory : MonoBehaviour
 {
     private UI_ItemSlot[] uiItemSlots;
-    private Inventory_Base inventory;
+    private Inventory_Player inventory;
+    private UI_EquipSlot[] uiEquipSlot;
 
+    [SerializeField] private Transform uiEquipSlotParent;
+    [SerializeField] private Transform uiItemSlotParent;
+    
     private void Awake()
     {
-        uiItemSlots = GetComponentsInChildren<UI_ItemSlot>();
+        uiItemSlots = uiItemSlotParent.GetComponentsInChildren<UI_ItemSlot>();
+        uiEquipSlot = uiEquipSlotParent.GetComponentsInChildren<UI_EquipSlot>();
         
-        inventory = FindFirstObjectByType<Inventory_Base>();
-        inventory.OnInventoryChange += UpdateInventorySlots;
+        inventory = FindFirstObjectByType<Inventory_Player>();
+        inventory.OnInventoryChange += UpdateUI;
+        
+        UpdateUI();
+    }
+
+    private void UpdateUI()
+    {
+        UpdateInventorySlots();
+        UpdateEquipmentSlots();
+    }
+
+    private void UpdateEquipmentSlots()
+    {
+        List<Inventory_EquipmentSlot> playerEquipList = inventory.equipList;
+
+        for (int i = 0; i < uiEquipSlot.Length; i++)
+        {
+            var playerEquipSlot = playerEquipList[i];
+
+            if (playerEquipSlot.HasItem() == false)
+                uiEquipSlot[i].UpdateSlot(null);
+            else
+                uiEquipSlot[i].UpdateSlot(playerEquipSlot.equipedItem);
+        }
     }
     
     private void UpdateInventorySlots()

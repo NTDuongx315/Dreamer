@@ -9,6 +9,7 @@ public class PlayerWallJumpState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        Debug.Log("into walljump state");
         player.setVelocity(player.wallJumpForce.x * -player.facingDir, player.wallJumpForce.y);
     }
 

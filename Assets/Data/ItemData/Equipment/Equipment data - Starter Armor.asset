@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e140cb41a4cd4942ae024637128aa9a, type: 3}
+  m_Name: Equipment data - Starter Armor
+  m_EditorClassIdentifier: 
+  itemName: Starter ARmor
+  spriteIcon: {fileID: 1457423492, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemType: 2
+  maxStackSize: 1
+  modifier:
+  - statType: 14
+    value: 5

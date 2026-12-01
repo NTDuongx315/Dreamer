@@ -9,9 +9,9 @@ public class Player_WallSlideState : PlayerState
     public override void Update()
     {
         base.Update();
-        HandleWallSlide();
-        
         if(input.Player.Jump.WasPressedThisFrame()) stateMachine.changeState(player.wallJumpState);
+        
+        HandleWallSlide();
         
         if(player.GroundDectected)
         {
