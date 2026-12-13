@@ -47,11 +47,6 @@ public class UI_SkillToolTip : UI_Tooltip
         skilltree = ui.GetComponentInChildren<UI_SkillTree>(true);
     }
 
-    public override void ShowTooltip(bool show, RectTransform targetRect)
-    {
-        base.ShowTooltip(show, targetRect);
-    }
-
     public void ShowTooltip(bool show, RectTransform targetRect, UI_TreeNode node)
     {
         base.ShowTooltip(show, targetRect);

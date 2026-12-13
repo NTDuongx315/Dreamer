@@ -5,8 +5,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 
-public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler
+public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerExitHandler
 {
+    protected UI ui;
+    protected RectTransform rect;
     public Inventory_Item itemInSlot { get; private set; }
     protected Inventory_Player inventory;
         
@@ -16,14 +18,30 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler
 
     private void Awake()
     {
+        ui = GetComponentInParent<UI>();
+        rect = GetComponent<RectTransform>();
         inventory = FindAnyObjectByType<Inventory_Player>();
     }
 
     public virtual void OnPointerDown(PointerEventData eventData)
     {
-        if (itemInSlot == null)
+        if (itemInSlot == null || itemInSlot.itemData.itemType == ItemType.Material)
             return;
         inventory.TryEquipItem(itemInSlot);
+        
+        if (itemInSlot == null)
+            ui.itemToolTip.ShowTooltip(false, null);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (itemInSlot == null) return;
+        ui.itemToolTip.ShowToolTip(true, rect, itemInSlot);
+    }
+    
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        ui.itemToolTip.ShowTooltip(false,null);
     }
     
     public void UpdateSlot(Inventory_Item item)
@@ -41,4 +59,5 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler
         itemIcon.sprite = itemInSlot.itemData.spriteIcon;
         itemStackSize.text = item.stackSize.ToString();
     }
+
 }
