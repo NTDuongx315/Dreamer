@@ -1,9 +1,10 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class UI_StatSlot : MonoBehaviour
+public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    private Entity_Stats playerStats;
+    private Player_Stats playerStats;
     private RectTransform rect;
     private UI ui;
     
@@ -17,11 +18,21 @@ public class UI_StatSlot : MonoBehaviour
         statName.text = GetStatNameByType(statSlotType);
     }
 
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        ui.statToolTip.ShowTooltip(true, rect, statSlotType);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        ui.statToolTip.ShowTooltip(false, null);
+    }
+
     private void Awake()
     {
         ui = GetComponentInParent<UI>();
         rect = GetComponent<RectTransform>();
-        playerStats = FindFirstObjectByType<Entity_Stats>();
+        playerStats = FindFirstObjectByType<Player_Stats>();
     }
 
     public void UpdateStatValue()
