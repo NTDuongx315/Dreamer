@@ -57,7 +57,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     private void RegenHealth()
     {
         if (!canRegenHealth) return;
-        float regenAmount = entityStats.resources.healthRegen.getValue();
+        float regenAmount = entityStats.resources.healthRegen.GetValue();
         IncreaseHealth(regenAmount);
     }
 
@@ -106,7 +106,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         if (AttackEvaded()) return false;
         
         Entity_Stats attackerStat = damageDealer.GetComponent<Entity_Stats>();
-        float armorReduction = attackerStat != null ? attackerStat.getArmorReduction() : 0;
+        float armorReduction = attackerStat != null ? attackerStat.GetArmorReduction() : 0;
 
         float mitigation = entityStats != null ? entityStats.GetArmorMitigation(armorReduction) : 0;
         float physicalDamage = damage * (1 - mitigation);

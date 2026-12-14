@@ -11,7 +11,7 @@ public class Stat
     private bool isModified = true;
     private float finalValue;
     
-    public float getValue()
+    public float GetValue()
     {
         
         if (isModified)

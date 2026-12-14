@@ -15,8 +15,8 @@ public class Entity_Stats : MonoBehaviour
     
     public float GetMaxHealth()
     {
-        float baseMaxHealth = resources.maxHealth.getValue();
-        float bonusMaxHealth = major.vitality.getValue() * 5;
+        float baseMaxHealth = resources.maxHealth.GetValue();
+        float bonusMaxHealth = major.vitality.GetValue() * 5;
         
         float totalMaxHealth = baseMaxHealth + bonusMaxHealth;
         return totalMaxHealth;
@@ -24,8 +24,8 @@ public class Entity_Stats : MonoBehaviour
     
     public float GetEvasion()
     {
-        float baseEvasion = deffense.evasion.getValue();
-        float bonusEvasion = major.agility.getValue() * .5f;
+        float baseEvasion = deffense.evasion.GetValue();
+        float bonusEvasion = major.agility.GetValue() * .5f;
         
         float totalEvasion = baseEvasion + bonusEvasion;
         float evasionCap = 75;
@@ -33,20 +33,20 @@ public class Entity_Stats : MonoBehaviour
         float finalEvasion = Math.Clamp(totalEvasion, 0, evasionCap);
         return finalEvasion;
     }
+
+    public float GetBaseDamage() => offense.damage.GetValue() + major.strength.GetValue();
+    
+    public float GetCritChance() => offense.critDamage.GetValue() + major.agility.GetValue() * .3f;
+    
+    public float GetCritDamage() => (offense.critDamage.GetValue() + major.strength.GetValue() * .5f) / 100;
     
     public float GetDamage(out bool isCrit, float physicScale)
     {
-        float baseDamage = offense.damage.getValue();
-        float bonusDamage = major.strength.getValue();
-        float totalBaseDamage = baseDamage + bonusDamage;
-
-        float baseCritChance = offense.critRate.getValue();
-        float bonusCritChance = major.agility.getValue() * .3f;
-        float totalCritChance = baseCritChance + bonusCritChance;
+        float totalBaseDamage = GetBaseDamage();
         
-        float baseCritDamage = offense.critDamage.getValue();
-        float bonusCritDamage = major.strength.getValue() * .5f;
-        float totalCritDamage = (baseCritDamage + bonusCritDamage) / 100;
+        float totalCritChance = GetCritChance();
+
+        float totalCritDamage = GetCritDamage();
 
         isCrit = Random.Range(0,100) < totalCritChance;
         float outputDamage = isCrit ? totalBaseDamage * totalCritDamage : totalBaseDamage;
@@ -55,10 +55,10 @@ public class Entity_Stats : MonoBehaviour
 
     public float GetElementalDamage(out ElementalType elementalType, float elementScale)
     {
-        float fireDamage = offense.fireDamage.getValue();
-        float iceDamage = offense.iceDamage.getValue();
-        float lightningDamage = offense.lightningDamage.getValue();
-        float bonusElementalDamage = major.intelligence.getValue();
+        float fireDamage = offense.fireDamage.GetValue();
+        float iceDamage = offense.iceDamage.GetValue();
+        float lightningDamage = offense.lightningDamage.GetValue();
+        float bonusElementalDamage = major.intelligence.GetValue();
 
         float highestDamage = fireDamage;
         elementalType = ElementalType.Fire;
@@ -89,11 +89,11 @@ public class Entity_Stats : MonoBehaviour
         return finalDamage;
     }
 
+    public float GetBaseArmor() => deffense.armor.GetValue() + major.vitality.GetValue();
+
     public float GetArmorMitigation(float armorReduction)
     {
-        float baseArmor = deffense.armor.getValue();
-        float bonusArmor = major.vitality.getValue();
-        float totalArmor = baseArmor + bonusArmor;
+        float totalArmor = GetBaseArmor();
         
         float reductionMultiplier = Mathf.Clamp(1 - armorReduction, 0, 1);
         float effectiveArmor = totalArmor * reductionMultiplier;
@@ -104,27 +104,27 @@ public class Entity_Stats : MonoBehaviour
         float finalArmor = Math.Clamp(mitigation, 0, mitigationCap);
         return finalArmor;
     }
-    public float getArmorReduction()
+    public float GetArmorReduction()
     {
-        float finalReduction = offense.armorReduction.getValue() / 100;
+        float finalReduction = offense.armorReduction.GetValue() / 100;
         return finalReduction;
     }
 
     public float GetElementalResist(ElementalType element)
     {
         float baseResistance = 0;
-        float bonusResistance = major.intelligence.getValue() * .5f;
+        float bonusResistance = major.intelligence.GetValue() * .5f;
 
         switch (element)
         {
             case ElementalType.Fire:
-                baseResistance = deffense.fireResist.getValue();
+                baseResistance = deffense.fireResist.GetValue();
                 break;
             case ElementalType.Ice:
-                baseResistance = deffense.iceResist.getValue();
+                baseResistance = deffense.iceResist.GetValue();
                 break;
             case ElementalType.Lightning:
-                baseResistance=deffense.lightningResist.getValue();
+                baseResistance=deffense.lightningResist.GetValue();
                 break;
         }
         

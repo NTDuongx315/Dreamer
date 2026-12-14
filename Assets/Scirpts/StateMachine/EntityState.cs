@@ -42,7 +42,7 @@ public abstract class EntityState
 
     public void SyncAttackSpeed()
     {
-        float attackSpeed = stat.offense.attackSpeed.getValue();
+        float attackSpeed = stat.offense.attackSpeed.GetValue();
         anim.SetFloat("attackSpeedMultiplier", attackSpeed);
     }
 

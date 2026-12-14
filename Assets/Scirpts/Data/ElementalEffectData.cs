@@ -17,11 +17,11 @@ public class ElementalEffectData
         chillDuration = damageScale.chillDuration;
         chillSlowEffect = damageScale.chillSlowEffect;
 
-        burnDamage = stats.offense.fireDamage.getValue() * damageScale.burnDamageScale;
+        burnDamage = stats.offense.fireDamage.GetValue() * damageScale.burnDamageScale;
         burnDuration = damageScale.burnDuration;
 
         shockDuration = damageScale.lightningDuration;
         shockCharge = damageScale.lightningCharge;
-        shockDamage = stats.offense.lightningDamage.getValue() * damageScale.lightningDamageScale;
+        shockDamage = stats.offense.lightningDamage.GetValue() * damageScale.lightningDamageScale;
     }
 }
