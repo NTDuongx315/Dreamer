@@ -27,7 +27,13 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     {
         if (itemInSlot == null || itemInSlot.itemData.itemType == ItemType.Material)
             return;
-        inventory.TryEquipItem(itemInSlot);
+        
+        if(itemInSlot.itemData.itemType == ItemType.Consumable)
+        {
+            inventory.TryUseItem(itemInSlot);
+        }
+        else
+            inventory.TryEquipItem(itemInSlot);
         
         if (itemInSlot == null)
             ui.itemToolTip.ShowTooltip(false, null);
@@ -57,7 +63,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
         Color color = Color.white; color.a = .9f;
         itemIcon.color = color;
         itemIcon.sprite = itemInSlot.itemData.spriteIcon;
-        itemStackSize.text = item.stackSize.ToString();
+        itemStackSize.text = item.stackSize > 1 ? item.stackSize.ToString() : "";
     }
 
 }

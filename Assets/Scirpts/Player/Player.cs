@@ -4,7 +4,7 @@ using System;
 
 public class Player : Entity
 {
-    private UI ui;
+    public UI ui;
     public static event Action OnplayerDeath;
     public PlayerInputSet input {get; private set;}
     public Player_SkillManager SkillManager { get; private set; }

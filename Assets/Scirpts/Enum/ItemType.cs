@@ -6,5 +6,5 @@ public enum ItemType
     Weapon,
     Armor,
     Trinket, //rings, amulet, books
-    
+    Consumable //potions, buff scrolls
 }

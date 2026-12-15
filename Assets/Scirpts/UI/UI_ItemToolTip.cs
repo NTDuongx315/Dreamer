@@ -26,8 +26,8 @@ public class UI_ItemToolTip : UI_Tooltip
             return "Used for crafting.";
 
 
-        // if (item.itemData.itemType == ItemType.Consumable)
-        //     return item.itemData.itemEffect.effectDescription;
+        if (item.itemData.itemType == ItemType.Consumable)
+            return item.itemData.itemEffect.effectDescription;
 
 
         StringBuilder sb = new StringBuilder();
@@ -41,15 +41,15 @@ public class UI_ItemToolTip : UI_Tooltip
             sb.AppendLine("+ " + modValue + " " + modType);
         }
 
-        // if (item.itemEffect != null)
-        // {
-        //     sb.AppendLine("");
-        //     sb.AppendLine("Unique effect:");
-        //     sb.AppendLine(item.itemEffect.effectDescription);
-        // }
-        //
-        // sb.AppendLine("");
-        // sb.AppendLine("");
+        if (item.itemEffect != null)
+        {
+            sb.AppendLine("");
+            sb.AppendLine("Unique effect:");
+            sb.AppendLine(item.itemEffect.effectDescription);
+        }
+        
+        sb.AppendLine("");
+        sb.AppendLine("");
 
         return sb.ToString();
     }

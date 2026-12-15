@@ -10,11 +10,13 @@ public class Inventory_Item
     public int stackSize = 1;
     
     public ItemModifier[] modifiers { get; private set; }
+    public ItemEffect_DataSO itemEffect;
 
     public Inventory_Item(ItemDataSO itemData)  //need a constructor in order to create items in the inventory
     {
         this.itemData = itemData;
         modifiers = GetEquipmentData()?.modifier;
+        itemEffect = itemData.itemEffect;
 
         itemID = itemData.itemName + " - " + Guid.NewGuid();
     }
