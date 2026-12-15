@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class UI : MonoBehaviour
 {
-    public UI_SkillToolTip skillToolTip;
-    public UI_ItemToolTip itemToolTip;
-    public UI_StatToolTip statToolTip;
+    public UI_SkillToolTip skillToolTip {get; private set;}
+    public UI_ItemToolTip itemToolTip {get; private set;}
+    public UI_StatToolTip statToolTip {get; private set;}
     
-    public UI_SkillTree skillTree;
+    public UI_SkillTree skillTreeUI {get; private set;}
+    public UI_Inventory inventoryUI {get; private set;}
+    
     private bool skillTreeEnable;
+    private bool inventoryEnable;
 
     private void Awake()
     {
@@ -16,13 +19,25 @@ public class UI : MonoBehaviour
         skillToolTip = GetComponentInChildren<UI_SkillToolTip>();
         statToolTip = GetComponentInChildren<UI_StatToolTip>();
         
-        skillTree = GetComponentInChildren<UI_SkillTree>(true);
+        skillTreeUI = GetComponentInChildren<UI_SkillTree>(true);
+        inventoryUI = GetComponentInChildren<UI_Inventory>(true);
+        
+        skillTreeEnable = skillTreeUI.gameObject.activeSelf;
+        inventoryEnable = inventoryUI.gameObject.activeSelf;
     }
 
     public void ToggleSkillTree()
     {
         skillTreeEnable = !skillTreeEnable;
-        skillTree.gameObject.SetActive(skillTreeEnable);
+        skillTreeUI.gameObject.SetActive(skillTreeEnable);
         skillToolTip.ShowTooltip(false,null);
+    }
+
+    public void ToggleInventory()
+    {
+        inventoryEnable = !inventoryEnable;
+        inventoryUI.gameObject.SetActive(inventoryEnable);
+        itemToolTip.ShowTooltip(false,null);
+        statToolTip.ShowTooltip(false,null);
     }
 }

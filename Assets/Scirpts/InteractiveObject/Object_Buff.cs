@@ -2,22 +2,14 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-[System.Serializable]
-public class Buff
-{
-    public StatType type;
-    public float value;
-}
 public class Object_Buff : MonoBehaviour
 {
-    private SpriteRenderer sr;
-    private Entity_Stats statsToModify; //chỉ nên được gọi khi player collide(nhặt được) items.
+    private Player_Stats statsToModify; //chỉ nên được gọi khi player collide(nhặt được) items.
 
     [Header("Buff details")]
-    [SerializeField] private Buff[] buffs;
+    [SerializeField] private BuffDataSO[] buffs;
     [SerializeField] private string buffName;
     [SerializeField] private float buffDuration;
-    [SerializeField] private bool canbeUse = true;
     
     [Header("Floating Movement")]
     [SerializeField] private float floatingSpeed;
@@ -26,7 +18,6 @@ public class Object_Buff : MonoBehaviour
 
     private void Awake()
     {
-        sr = GetComponentInChildren<SpriteRenderer>();
         startPos = transform.position;
     }
 
@@ -38,28 +29,12 @@ public class Object_Buff : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!canbeUse) return;
-        statsToModify = collision.GetComponent<Entity_Stats>();
-        StartCoroutine(BuffCo(buffDuration));
-    }
+        statsToModify = collision.GetComponent<Player_Stats>();
 
-    private IEnumerator BuffCo(float duration)
-    {
-        canbeUse = false;
-        sr.color = Color.clear;
-
-        foreach (var buff in buffs)
+        if (statsToModify.CanApplyBuff(buffName))
         {
-            statsToModify.GetStatByType(buff.type).AddModifier(buff.value,buffName);
+            statsToModify.ApplyBuff(buffs, buffDuration, buffName);
+            Destroy(gameObject);
         }
-        
-        yield return new WaitForSeconds(duration);
-    
-        foreach (var buff in buffs)
-        {
-            statsToModify.GetStatByType(buff.type).RemoveModifier(buffName);
-        }
-        
-        Destroy(gameObject);
     }
 }

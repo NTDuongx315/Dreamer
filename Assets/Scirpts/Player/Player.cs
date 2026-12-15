@@ -165,9 +165,10 @@ public class Player : Entity
         
         input.Player.Movement.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
         input.Player.Movement.canceled += ctx => moveInput = Vector2.zero;
-        input.Player.ToggleSkillTreeUI.performed += ctx => ui.ToggleSkillTree();
         input.Player.Spell.performed += ctx => SkillManager.shard.TryUseSkill();
         input.Player.Spell.performed += ctx => SkillManager.timeEcho.TryUseSkill();
+        input.Player.ToggleSkillTreeUI.performed += ctx => ui.ToggleSkillTree();
+        input.Player.ToggleInventoryUI.performed += ctx => ui.ToggleInventory();
     }
 
     private void OnDisable()
