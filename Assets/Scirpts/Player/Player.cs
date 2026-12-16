@@ -11,6 +11,8 @@ public class Player : Entity
     public Player_VFX vfx { get; private set; }
     public Entity_Health health { get; private set; }
     public Entity_StatusHandler statusHandler { get; private set; }
+    
+    public PLayer_Combat combat { get; private set; }
 
     #region StateVar
     public PlayerIdleState idleState { get; private set; }
@@ -70,6 +72,7 @@ public class Player : Entity
         health = GetComponent<Entity_Health>();
         statusHandler = GetComponent<Entity_StatusHandler>();
         SkillManager = GetComponent<Player_SkillManager>();
+        combat = GetComponent<PLayer_Combat>();
         
         input = new PlayerInputSet();
         

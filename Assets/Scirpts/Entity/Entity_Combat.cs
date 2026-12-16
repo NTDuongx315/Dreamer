@@ -1,8 +1,10 @@
-using UnityEditor.Rendering;
+using System;
 using UnityEngine;
 
 public class Entity_Combat : MonoBehaviour
 {
+    public event Action<float> OnDoingPhysicalDamage;
+    
     private Entity_VFX entityVFX;
     private Entity_Stats stat;
 
@@ -39,9 +41,12 @@ public class Entity_Combat : MonoBehaviour
             
             if (attackData.element != ElementalType.None)
                 target.GetComponent<Entity_StatusHandler>()?.ApplyStatusEffect(attackData.element, attackData.effectData);
-            
-            if(targetGotHit)
+
+            if (targetGotHit)
+            {
+                OnDoingPhysicalDamage?.Invoke(attackData.physicalDamage);
                 entityVFX.CreateOnHitVfx(target.transform, attackData.isCrit, attackData.element);
+            }
         }
     }
 

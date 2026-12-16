@@ -52,7 +52,7 @@ public class Skill_ObjectShard : Skill_ObjectBase
         vfx.color = shardManage.player.vfx.GetElementColor(usedElement);
         
         onExplode?.Invoke();
-        Destroy(gameObject) ;
+        Destroy(gameObject);
     }
     
     private void OnTriggerEnter2D(Collider2D collision)

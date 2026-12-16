@@ -5,6 +5,8 @@ using Random = UnityEngine.Random;
 
 public class Entity_Health : MonoBehaviour, IDamagAble
 {
+    public event Action OnTakingDamage;
+    
     private Slider healthBar;
     private Entity_VFX entityVFX;
     private Entity entity;
@@ -49,8 +51,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     private bool AttackEvaded()
     {
         if(entityStats == null) return false;
-        else 
-            return Random.Range(0, 100) < entityStats.GetEvasion();  
+        return Random.Range(0, 100) < entityStats.GetEvasion();  
     } 
         
 
@@ -119,6 +120,8 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         
         lastDamageTaken = physicalDamage + elementalDamageTaken;
         
+        OnTakingDamage?.Invoke();
+        
         return true;
     }
 
@@ -136,7 +139,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     {
         int direction = transform.position.x > damageDealer.position.x ? 1 : -1; //trên trục tọa dộ x, nếu target bị đánh mà 
                                                 //vị trí của nó đang cao hơn dealerdamage ___dealer____target___  thì đương nhiên
-                                                //tảget sẽ bị đnahs lùi về phải và ngược lại nếu target đang đứng bên trái
+                                                //target sẽ bị đanh lùi về phải và ngược lại nếu target đang đứng bên trái
         Vector2 knockback = isHeavyAttacking(damage) ? heavyKnockbackPower : knockbackPower;
         knockback.x = knockback.x * direction;
         return knockback;

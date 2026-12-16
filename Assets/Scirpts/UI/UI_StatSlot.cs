@@ -127,7 +127,6 @@ public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         switch (type)
         {
             case StatType.CritChance:
-            case StatType.CritPower:
             case StatType.ArmorReduction:
             case StatType.IceResistance:
             case StatType.FireResistance:

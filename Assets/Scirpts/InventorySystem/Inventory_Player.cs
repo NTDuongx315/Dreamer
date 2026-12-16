@@ -33,8 +33,8 @@ public class Inventory_Player : Inventory_Base
         var slotReplace = matchingSlots[0]; //take the replacement SLOTs as the first matching slots the itemtype
         var itemToUnequip = slotReplace.equipedItem; //take the itemand assigned to itemToUnequip
         
+        UnequipItem(itemToUnequip, slotReplace != null);
         EquipItem(inventoryItem, slotReplace);
-        UnequipItem(itemToUnequip);
     }
 
     private void EquipItem(Inventory_Item itemToEquip, Inventory_EquipmentSlot slot)
@@ -43,14 +43,15 @@ public class Inventory_Player : Inventory_Base
         
         slot.equipedItem = itemToEquip;
         slot.equipedItem.AddModifiers(player.stat);
-        player.health.SetHealthPercent(savedHealthPercent);
+        slot.equipedItem.AddItemEffect(player);
         
+        player.health.SetHealthPercent(savedHealthPercent);
         RemoveItem(itemToEquip);
     }
 
-    public void UnequipItem(Inventory_Item itemToUnequip)
+    public void UnequipItem(Inventory_Item itemToUnequip, bool replacingItem = false)
     {
-        if (CanAddItem() == false)
+        if (CanAddItem() == false && replacingItem == false)
         {
             Debug.Log("unequip");
             return;
@@ -63,8 +64,9 @@ public class Inventory_Player : Inventory_Base
             slotToUnequip.equipedItem = null;
         
         itemToUnequip.RemoveModifiers(player.stat);
-        player.health.SetHealthPercent(savedHealthPercent);
+        itemToUnequip.RemoveItemEffect();
         
+        player.health.SetHealthPercent(savedHealthPercent);
         AddItem(itemToUnequip);
     }
 }

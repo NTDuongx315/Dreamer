@@ -41,9 +41,9 @@ public class Entity_Stats : MonoBehaviour
 
     public float GetBaseDamage() => offense.damage.GetValue() + major.strength.GetValue();
     
-    public float GetCritChance() => offense.critDamage.GetValue() + major.agility.GetValue() * .3f;
+    public float GetCritChance() => offense.critRate.GetValue() + (major.agility.GetValue() * .3f);
     
-    public float GetCritDamage() => (offense.critDamage.GetValue() + major.strength.GetValue() * .5f) / 100;
+    public float GetCritDamage() => (offense.critDamage.GetValue() + major.strength.GetValue() * .5f);
     
     public float GetDamage(out bool isCrit, float physicScale)
     {

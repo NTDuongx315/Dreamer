@@ -16,7 +16,7 @@ MonoBehaviour:
   spriteIcon: {fileID: -1427011534, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 2
   maxStackSize: 1
-  itemEffect: {fileID: 0}
+  itemEffect: {fileID: 11400000, guid: 3865b37c2cd973446873691156f4fae7, type: 2}
   modifier:
   - statType: 0
     value: 250
