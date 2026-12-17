@@ -39,10 +39,8 @@ public class UI_StatSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         Stat statToUpdate = playerStats.GetStatByType(statSlotType);
 
-        if (statToUpdate == null && statSlotType == StatType.ElementalDamage)
-        {
+        if (statToUpdate == null && statSlotType != StatType.ElementalDamage) 
             return;
-        }
 
         float value = 0;
 

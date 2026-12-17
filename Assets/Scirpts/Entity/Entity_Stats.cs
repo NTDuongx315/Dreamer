@@ -67,11 +67,13 @@ public class Entity_Stats : MonoBehaviour
 
         float highestDamage = fireDamage;
         elementalType = ElementalType.Fire;
+        
         if(iceDamage > highestDamage)
         {
             highestDamage = iceDamage;
             elementalType = ElementalType.Ice;
         }
+        
         if(lightningDamage > highestDamage)
         {
             highestDamage = lightningDamage;
@@ -88,10 +90,10 @@ public class Entity_Stats : MonoBehaviour
         float bonusFire = (elementalType == ElementalType.Fire) ? 0 : fireDamage * .5f;
         float bonusIce = (elementalType == ElementalType.Ice) ? 0 : iceDamage * .5f;
         float bonusLightning = (elementalType == ElementalType.Lightning) ? 0 : lightningDamage * .5f;
-        float weakerElementDamage = bonusFire + bonusIce + bonusLightning;
         
+        float weakerElementDamage = bonusFire + bonusIce + bonusLightning;
         float finalDamage = highestDamage + weakerElementDamage + bonusElementalDamage;
-        return finalDamage;
+        return finalDamage * elementScale;
     }
 
     public float GetBaseArmor() => deffense.armor.GetValue() + major.vitality.GetValue();
@@ -109,6 +111,7 @@ public class Entity_Stats : MonoBehaviour
         float finalArmor = Math.Clamp(mitigation, 0, mitigationCap);
         return finalArmor;
     }
+    
     public float GetArmorReduction()
     {
         float finalReduction = offense.armorReduction.GetValue() / 100;

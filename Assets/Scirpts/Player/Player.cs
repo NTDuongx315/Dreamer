@@ -160,6 +160,29 @@ public class Player : Entity
         yield return new WaitForEndOfFrame();
         stateMachine.changeState(basicAttackState);
     }
+
+    private void TryInteract()
+    {
+        Transform closest = null;
+        float closestDistance = Mathf.Infinity;
+        Collider2D[] objectsAround = Physics2D.OverlapCircleAll(transform.position, 1.5f);
+
+        foreach (var target in objectsAround)
+        {
+            IInteractable interactable = target.GetComponent<IInteractable>();
+            if (interactable == null) continue;
+            
+            float distance = Vector2.Distance(transform.position, target.transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closest = target.transform;
+            }
+        }
+        if (closest == null) return;
+        closest.GetComponent<IInteractable>().Interact();
+    }
+    
     private void OnEnable()
     {
         input.Enable();
@@ -170,6 +193,7 @@ public class Player : Entity
         input.Player.Movement.canceled += ctx => moveInput = Vector2.zero;
         input.Player.Spell.performed += ctx => SkillManager.shard.TryUseSkill();
         input.Player.Spell.performed += ctx => SkillManager.timeEcho.TryUseSkill();
+        input.Player.Interact.performed += ctx => TryInteract();
         input.Player.ToggleSkillTreeUI.performed += ctx => ui.ToggleSkillTree();
         input.Player.ToggleInventoryUI.performed += ctx => ui.ToggleInventory();
     }
