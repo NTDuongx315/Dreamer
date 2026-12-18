@@ -5,15 +5,8 @@ using UnityEngine;
 public class Object_ItemPickup : MonoBehaviour
 {
     private SpriteRenderer sr;
+
     [SerializeField] private ItemDataSO itemData;
-
-    private Inventory_Item itemToAdd;
-    private Inventory_Base inventory;
-
-    private void Awake()
-    {
-        itemToAdd = new Inventory_Item(itemData);
-    }
 
     private void OnValidate()
     {
@@ -27,9 +20,18 @@ public class Object_ItemPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        inventory = collision.GetComponent<Inventory_Base>();
+        Inventory_Item itemToAdd = new Inventory_Item(itemData);
+        Inventory_Player inventory = collision.GetComponent<Inventory_Player>();
+        //câu hỏi là tại sao lại storage = player.storage lí do đơn giản chỉ là chúng ta muốn khi nhặt được vật phẩm dạng material
+        //sẽ được chuyển vào storage ngay lập tức nên tạo ra biến storage bênn trong class inventory_player chỉ để làm cầu nối.
+        Inventory_Storage storage = inventory.storage;
 
-        if (inventory == null) return;
+        if (itemData.itemType == ItemType.Material)
+        {
+            storage.AddMaterialToStash(itemToAdd);
+            Destroy(gameObject);
+            return;
+        }
 
         if (inventory.CanAddItem(itemToAdd))
         {

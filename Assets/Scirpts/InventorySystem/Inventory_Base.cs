@@ -59,10 +59,21 @@ public class Inventory_Base : MonoBehaviour
         // call the OnInventoryChange event whenever AddItem is called, and it will activate any function that assign on it right away.
         OnInventoryChange?.Invoke(); 
     }
-
+    //by doing this, when removed, the whole stack no matter how many of it will be remove at the same time
+    // public void RemoveItem(Inventory_Item itemToRemove)
+    // {
+    //     itemsList.Remove(FindItem(itemToRemove.itemData));
+    //     OnInventoryChange?.Invoke();
+    // }
+    
+    //so we do this to remove one by one
     public void RemoveItem(Inventory_Item itemToRemove)
     {
-        itemsList.Remove(FindItem(itemToRemove.itemData));
+        Inventory_Item itemInInventory = itemsList.Find(item => item == itemToRemove);
+        if (itemInInventory.stackSize > 1)
+            itemInInventory.RemoveStack();
+        else
+            itemsList.Remove(itemToRemove);
         OnInventoryChange?.Invoke();
     }
 

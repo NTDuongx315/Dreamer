@@ -1,30 +1,66 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Inventory_Storage : Inventory_Base
 {
     private Inventory_Player playerInventory;
+    public List<Inventory_Item> materialStash;
     
+    public Inventory_Item StackableInStash(Inventory_Item itemToAdd)
+    {
+        List<Inventory_Item> stackableItems = materialStash.FindAll(item => item.itemData == itemToAdd.itemData);
+
+        foreach (var stackable in stackableItems)
+        {
+            if (stackable.CanAddStack())
+                return stackable;
+        }
+        return null;
+    }
+
+    public void AddMaterialToStash(Inventory_Item itemToAdd)
+    {
+        var stackableItem = StackableInStash(itemToAdd);
+        if (stackableItem != null)
+            stackableItem.AddStack();
+        else
+            materialStash.Add(itemToAdd);
+    }
+     
     public void SetInventory(Inventory_Player inventory) => playerInventory = inventory; //with this function, it can help to know which inventory is storage or player_inventory
 
-    public void FromPlayerToStorage(Inventory_Item item)
+    public void FromPlayerToStorage(Inventory_Item item, bool fullStack)
     {
-        if (CanAddItem(item))
+        int transferAmount = fullStack ? item.stackSize : 1;
+
+        for (int i = 0; i < transferAmount; i++)
         {
-            playerInventory.RemoveItem(item);
-            AddItem(item);
+            if (CanAddItem(item))
+            {
+                //nếu không có dòng khởi tạo vật phẩm mới này, việc transfer item giữa inventory_player và stprage là cùng 1 item reference xuyên suốt
+                //vậy nên việc khởi tạo 1 var mới là cần thiết để nó riêng biệt hẳn giữa 2 bên.
+                var itemToTransfer = new Inventory_Item(item.itemData); 
+                playerInventory.RemoveItem(item);
+                AddItem(itemToTransfer);
+            }
         }
-        
+
         TriggerUpdateUI();
     }
     
-    public void FromStorageToPlayer(Inventory_Item item)
+    public void FromStorageToPlayer(Inventory_Item item, bool fullStack)
     {
-        if (CanAddItem(item))
+        int transferAmount = fullStack ? item.stackSize : 1;
+
+        for (int i = 0; i < transferAmount; i++)
         {
-            RemoveItem(item);
-            playerInventory.AddItem(item);
+            if (CanAddItem(item))
+            {
+                var itemToTransfer = new Inventory_Item(item.itemData);
+                RemoveItem(item);
+                playerInventory.AddItem(itemToTransfer);
+            }
         }
-        
         TriggerUpdateUI();
     }
 }

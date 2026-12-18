@@ -13,12 +13,14 @@ public class UI_StorageSlot : UI_ItemSlot
     public override void OnPointerDown(PointerEventData eventData)
     {
         if (itemInSlot == null) return;
+
+        bool transferFull = Input.GetKey(KeyCode.LeftControl);
         
         if(storageType == StorageType.StorageSlot)
-            storage.FromStorageToPlayer(itemInSlot);
+            storage.FromStorageToPlayer(itemInSlot, transferFull);
         
         if (storageType == StorageType.PlayerStorageSlot)
-            storage.FromPlayerToStorage(itemInSlot);
+            storage.FromPlayerToStorage(itemInSlot, transferFull);
         
         ui.skillToolTip.ShowTooltip(false,null);
     }
