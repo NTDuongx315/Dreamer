@@ -30,7 +30,10 @@ public class Inventory_Base : MonoBehaviour
         OnInventoryChange?.Invoke();
     }
 
-    public bool CanAddItem() => itemsList.Count < maxInventorySlots;
+    public bool CanAddItem(Inventory_Item itemToAdd)
+    {
+        return itemsList.Count < maxInventorySlots || FindStackable(itemToAdd) != null;
+    }
 
     public Inventory_Item FindStackable(Inventory_Item itemToAdd)
     {
