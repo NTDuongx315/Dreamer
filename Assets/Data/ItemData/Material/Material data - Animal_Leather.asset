@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Material data - Animal_Leather
   m_EditorClassIdentifier: 
   itemName: Leather
-  spriteIcon: {fileID: -881439059, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: -881439059, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0
-  maxStackSize: 2
+  maxStackSize: 99
+  itemEffect: {fileID: 0}
+  craftRecipe: []

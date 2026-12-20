@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Consumable data - Smal potion
   m_EditorClassIdentifier: 
   itemName: Small potion
-  spriteIcon: {fileID: 1407071245, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: -943602325, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 5
   itemEffect: {fileID: 11400000, guid: e3deff8f5a6a4f84f972d62dbfde7dab, type: 2}

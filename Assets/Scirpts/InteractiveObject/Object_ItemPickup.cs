@@ -14,7 +14,7 @@ public class Object_ItemPickup : MonoBehaviour
             return;
 
         sr = GetComponent<SpriteRenderer>();
-        sr.sprite = itemData.spriteIcon;
+        sr.sprite = itemData.itemIcon;
         gameObject.name = "Object_ItemPickup - " + itemData.itemName;
     }
 

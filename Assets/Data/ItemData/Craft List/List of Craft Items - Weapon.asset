@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2163faf82fea6274db2924a614f0c9e2, type: 3}
+  m_Name: List of Craft Items - Weapon
+  m_EditorClassIdentifier: 
+  itemList:
+  - {fileID: 11400000, guid: eacef72e2034aee4a86742ccc832d4a9, type: 2}
+  - {fileID: 11400000, guid: e250c8a6b6f63da45a951f7f351148c5, type: 2}

@@ -5,6 +5,31 @@ public class Inventory_Storage : Inventory_Base
 {
     private Inventory_Player playerInventory;
     public List<Inventory_Item> materialStash;
+
+    public int GetAvailableAmount(ItemDataSO requiredItem)
+    {
+        int amount = 0;
+        
+        foreach (var item in playerInventory.itemsList)
+        {
+            if(item.itemData == requiredItem)
+                amount += item.stackSize;
+        }
+        
+        foreach (var item in itemsList)
+        {
+            if(item.itemData == requiredItem)
+                amount += item.stackSize;
+        }
+        
+        foreach (var item in materialStash)
+        {
+            if(item.itemData == requiredItem)
+                amount += item.stackSize;
+        }
+        
+        return amount;
+    }
     
     public Inventory_Item StackableInStash(Inventory_Item itemToAdd)
     {

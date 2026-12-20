@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Consumable data - Scroll of Wizard
   m_EditorClassIdentifier: 
   itemName: Scroll of Wizard
-  spriteIcon: {fileID: 1309576284, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: 876362670, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 1
   itemEffect: {fileID: 11400000, guid: 0d796bdf240ea2146a42870254a1d150, type: 2}

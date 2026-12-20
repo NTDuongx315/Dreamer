@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Equipment data - Neckless of Doom
   m_EditorClassIdentifier: 
   itemName: Neckless of Doom
-  spriteIcon: {fileID: 522457050, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: -1470736981, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 3
   maxStackSize: 1
+  itemEffect: {fileID: 0}
   modifier:
   - statType: 6
     value: 2

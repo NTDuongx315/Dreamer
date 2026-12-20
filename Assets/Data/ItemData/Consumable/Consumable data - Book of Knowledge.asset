@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Consumable data - Book of Knowledge
   m_EditorClassIdentifier: 
   itemName: Book of Knowledge
-  spriteIcon: {fileID: -1835193660, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: 1652463332, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 1
   itemEffect: {fileID: 11400000, guid: ea676a57fb141224f9f64c7f35724117, type: 2}

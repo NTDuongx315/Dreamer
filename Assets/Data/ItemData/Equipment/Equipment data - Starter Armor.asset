@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Equipment data - Starter Armor
   m_EditorClassIdentifier: 
   itemName: Starter ARmor
-  spriteIcon: {fileID: 1457423492, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: -2072706769, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 2
   maxStackSize: 1
+  itemEffect: {fileID: 0}
   modifier:
   - statType: 14
     value: 5

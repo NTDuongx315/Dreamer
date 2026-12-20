@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Consumable data - Rebirth
   m_EditorClassIdentifier: 
   itemName: Rebirth
-  spriteIcon: {fileID: -1935183937, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: 2139463255, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 10
   itemEffect: {fileID: 11400000, guid: 1b5e80882a8f53d428811ba4ee000c37, type: 2}

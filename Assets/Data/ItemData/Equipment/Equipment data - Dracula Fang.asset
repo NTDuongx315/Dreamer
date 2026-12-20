@@ -13,10 +13,20 @@ MonoBehaviour:
   m_Name: Equipment data - Dracula Fang
   m_EditorClassIdentifier: 
   itemName: Dracula Fang
-  spriteIcon: {fileID: -37755032, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
+  itemIcon: {fileID: -37755032, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 1
   maxStackSize: 1
   itemEffect: {fileID: 11400000, guid: 181788ab16a86c746afecc3809539df0, type: 2}
+  craftRecipe:
+  - itemData: {fileID: 11400000, guid: 8b9e07786d854754d8faa5168d42daab, type: 2}
+    stackSize: 2
+    itemEffect: {fileID: 0}
+  - itemData: {fileID: 11400000, guid: 05392c8744d590e4b9b0b3490c1cb810, type: 2}
+    stackSize: 2
+    itemEffect: {fileID: 0}
+  - itemData: {fileID: 11400000, guid: 4f2087cb716786b4a8aa85f978cd731c, type: 2}
+    stackSize: 1
+    itemEffect: {fileID: 0}
   modifier:
   - statType: 7
     value: 35
