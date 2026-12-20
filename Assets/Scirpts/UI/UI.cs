@@ -12,6 +12,8 @@ public class UI : MonoBehaviour
     
     public UI_Storage storageUI {get; private set;}
     
+    public UI_Craft craftUI {get; private set;}
+    
     private bool skillTreeEnable;
     private bool inventoryEnable;
 
@@ -24,9 +26,17 @@ public class UI : MonoBehaviour
         skillTreeUI = GetComponentInChildren<UI_SkillTree>(true);
         inventoryUI = GetComponentInChildren<UI_Inventory>(true);
         storageUI = GetComponentInChildren<UI_Storage>(true);
+        craftUI = GetComponentInChildren<UI_Craft>(true);
         
         skillTreeEnable = skillTreeUI.gameObject.activeSelf;
         inventoryEnable = inventoryUI.gameObject.activeSelf;
+    }
+    
+    public void SwitchOffAllTooltips()
+    {
+        itemToolTip.ShowTooltip(false, null);
+        skillToolTip.ShowTooltip(false, null);
+        statToolTip.ShowTooltip(false, null);
     }
 
     public void ToggleSkillTree()

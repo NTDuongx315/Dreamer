@@ -3,8 +3,57 @@ using UnityEngine;
 
 public class Inventory_Storage : Inventory_Base
 {
-    private Inventory_Player playerInventory;
+    public Inventory_Player playerInventory {get; private set;}
     public List<Inventory_Item> materialStash;
+    
+    public void ConsumeMaterials(Inventory_Item itemToCraft)
+    {
+        foreach (var requiredItem in itemToCraft.itemData.craftRecipe)
+        {
+            int amountToConsume = requiredItem.stackSize;
+
+            amountToConsume -=ConsumeMaterialAmount(playerInventory.itemsList, requiredItem);
+
+            if(amountToConsume > 0)
+                amountToConsume -= ConsumeMaterialAmount(itemsList, requiredItem);
+
+            if(amountToConsume > 0)
+                amountToConsume -= ConsumeMaterialAmount(materialStash, requiredItem);
+        }
+    }
+
+    private int ConsumeMaterialAmount(List<Inventory_Item> itemsList, Inventory_Item itemNeeded)
+    {
+        int amountNeeded = itemNeeded.stackSize;
+        int consumeAmount = 0;
+
+        foreach (var item in itemsList)
+        {
+            if (item.itemData != itemNeeded.itemData) continue;
+            
+            int removeAmount = Mathf.Min(item.stackSize, amountNeeded - consumeAmount);
+            item.stackSize -= removeAmount;
+            consumeAmount += removeAmount;
+            
+            if(item.stackSize <= 0)
+                itemsList.Remove(item);
+
+            if (consumeAmount >= amountNeeded)
+                break;
+        }
+        return consumeAmount; 
+    }
+
+    public bool haveEnoughMaterials(Inventory_Item itemToCraft)
+    {
+        foreach (var requireMaterial in itemToCraft.itemData.craftRecipe)
+        {
+            if(GetAvailableAmount(requireMaterial.itemData) < requireMaterial.stackSize)
+                return false;
+        }
+
+        return true;
+    }
 
     public int GetAvailableAmount(ItemDataSO requiredItem)
     {

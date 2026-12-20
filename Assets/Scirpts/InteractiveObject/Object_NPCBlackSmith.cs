@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Object_NPCBlackSmith : Object_NPC, IInteractable
@@ -16,8 +17,10 @@ public class Object_NPCBlackSmith : Object_NPC, IInteractable
     
     public void Interact()
     {
-        ui.storageUI.SetupStorage(inventory, storage);
-        ui.storageUI.gameObject.SetActive(true);
+        ui.storageUI.SetupStorageUI(storage);
+        ui.craftUI.SetupCraftUI(storage);
+        //ui.storageUI.gameObject.SetActive(true);
+        ui.craftUI.gameObject.SetActive(true);
     }
 
     protected override void OnTriggerEnter2D(Collider2D collision)
@@ -28,5 +31,13 @@ public class Object_NPCBlackSmith : Object_NPC, IInteractable
         // cái khác nhau mặc dù nó vẫn sẽ update liên tục nếu 1 trong 2 thay đổi gì đó.
         // storage.SetupInventory(inventory) ở đaya nghĩ là khi mà người chơi đi tới vùng có thể tương tác thì storage sẽ trực tiếp
         // lấy player_inventory từ inventory, không phải copy mà là lấy reference từ nó và truyền vào trong player_inventory ở storage.
+    }
+
+    protected override void OnTriggerExit2D(Collider2D collision)
+    {
+        base.OnTriggerExit2D(collision);
+        ui.SwitchOffAllTooltips();
+        ui.storageUI.gameObject.SetActive(false);
+        ui.craftUI.gameObject.SetActive(false);
     }
 }
