@@ -75,7 +75,7 @@ public class Inventory_Item
 
         if (itemData.itemType == ItemType.Consumable)
         {
-
+vsuyvecsuy
             sb.AppendLine("");
             sb.AppendLine(itemEffect.effectDescription);
             sb.AppendLine("");
