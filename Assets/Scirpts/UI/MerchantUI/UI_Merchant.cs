@@ -7,15 +7,13 @@ public class UI_Merchant : MonoBehaviour
 
     [SerializeField] private UI_ItemSlotParent merchantSlots;
     [SerializeField] private UI_ItemSlotParent inventorySlots;
-    [SerializeField] private UI_EquipSlotParent uiEquipSlotParent;
     
     public void SetupMerchantUI(Inventory_Shop merchant, Inventory_Player inventory)
     {
         this.inventory = inventory;
         this.merchant = merchant;
 
-        this.inventory.OnInventoryChange += UpdateSlotUI;
-        this.merchant.OnInventoryChange += UpdateSlotUI;
+        merchant.OnInventoryChange += UpdateSlotUI;
         UpdateSlotUI();
         
         UI_MerchantSlot[] merchantSlots = GetComponentsInChildren<UI_MerchantSlot>();
@@ -27,11 +25,7 @@ public class UI_Merchant : MonoBehaviour
 
     private void UpdateSlotUI()
     {
-        if (inventory == null)
-            return;
-        
         inventorySlots.UpdateSlots(inventory.itemsList);
         merchantSlots.UpdateSlots(merchant.itemsList);
-        uiEquipSlotParent.UpdateEquipmentSlots(inventory.equipList);
     }
 }

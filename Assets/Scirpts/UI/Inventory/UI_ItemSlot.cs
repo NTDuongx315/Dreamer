@@ -41,7 +41,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
             ui.itemToolTip.ShowTooltip(false, null);
     }
 
-    public virtual void OnPointerEnter(PointerEventData eventData)
+    public void OnPointerEnter(PointerEventData eventData)
     {
         if (itemInSlot == null) return;
         ui.itemToolTip.ShowToolTip(true, rect, itemInSlot);

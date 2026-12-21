@@ -31,23 +31,13 @@ public class UI_MerchantSlot : UI_ItemSlot
         
         else if (slotType == MerchantSlotType.MerchantSlot)
         {
-            if (rightButton) return;
+            if (leftButton) return;
 
             bool fullstack = Input.GetKey(KeyCode.LeftControl);
             merchant.TryBuyItem(itemInSlot, fullstack);
         }
 
         ui.itemToolTip.ShowTooltip(false, null);
-    }
-    
-    public override void OnPointerEnter(PointerEventData eventData)
-    {
-        if(itemInSlot == null) return;
-
-        if (slotType == MerchantSlotType.MerchantSlot)
-            ui.itemToolTip.ShowToolTip(true, rect, itemInSlot, true, true);
-        else
-            ui.itemToolTip.ShowToolTip(true,rect, itemInSlot);
     }
 
     public void SetupMerchantUI(Inventory_Shop merchant) => this.merchant = merchant;
