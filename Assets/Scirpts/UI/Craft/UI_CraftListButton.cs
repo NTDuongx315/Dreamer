@@ -24,8 +24,6 @@ public class UI_CraftListButton : MonoBehaviour
         {
             ItemDataSO itemData = craftData.itemList[i];
             
-            if(itemData == null) continue;
-            
             craftSlots[i].gameObject.SetActive(true);
             craftSlots[i].SetupButton(itemData);
         }
