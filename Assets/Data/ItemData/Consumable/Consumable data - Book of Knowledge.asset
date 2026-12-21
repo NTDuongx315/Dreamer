@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da920700afafeac49b9e67d9b85720ba, type: 3}
   m_Name: Consumable data - Book of Knowledge
   m_EditorClassIdentifier: 
+  itemPrice: 5000
+  minStackSizeAtShop: 1
+  maxStackSizeAtShop: 5
   itemName: Book of Knowledge
   itemIcon: {fileID: 1652463332, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 1
   itemEffect: {fileID: 11400000, guid: ea676a57fb141224f9f64c7f35724117, type: 2}
+  craftRecipe: []

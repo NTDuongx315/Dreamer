@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da920700afafeac49b9e67d9b85720ba, type: 3}
   m_Name: Consumable data - Smal potion
   m_EditorClassIdentifier: 
+  itemPrice: 100
+  minStackSizeAtShop: 1
+  maxStackSizeAtShop: 5
   itemName: Small potion
   itemIcon: {fileID: -943602325, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4
   maxStackSize: 5
   itemEffect: {fileID: 11400000, guid: e3deff8f5a6a4f84f972d62dbfde7dab, type: 2}
+  craftRecipe: []

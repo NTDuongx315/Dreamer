@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 //nói cách khác asign sẵn 1 lượng item crafting nhất định vào mỗi button category, ấn vào là pop up ra hết.
 public class UI_CraftListButton : MonoBehaviour
 {
-    [SerializeField] private ItemCraftListDataSO craftData;
+    [SerializeField] private ItemListDataSO craftData;
     private UI_CraftSlot[] craftSlots;
     
     public void SetCraftSlots(UI_CraftSlot[] craftSlots) => this.craftSlots = craftSlots;

@@ -14,6 +14,8 @@ public class UI : MonoBehaviour
     
     public UI_Craft craftUI {get; private set;}
     
+    public UI_Merchant merchantUI {get; private set;}
+    
     private bool skillTreeEnable;
     private bool inventoryEnable;
 
@@ -27,6 +29,7 @@ public class UI : MonoBehaviour
         inventoryUI = GetComponentInChildren<UI_Inventory>(true);
         storageUI = GetComponentInChildren<UI_Storage>(true);
         craftUI = GetComponentInChildren<UI_Craft>(true);
+        merchantUI = GetComponentInChildren<UI_Merchant>(true);
         
         skillTreeEnable = skillTreeUI.gameObject.activeSelf;
         inventoryEnable = inventoryUI.gameObject.activeSelf;

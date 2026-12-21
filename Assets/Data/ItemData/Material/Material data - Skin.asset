@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d454a6e434184d740ba3dd563cda3a2d, type: 3}
   m_Name: Material data - Skin
   m_EditorClassIdentifier: 
+  itemPrice: 50
+  minStackSizeAtShop: 1
+  maxStackSizeAtShop: 50
   itemName: Skin
   itemIcon: {fileID: -1285471961, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0
