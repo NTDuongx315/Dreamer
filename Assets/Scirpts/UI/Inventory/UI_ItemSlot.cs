@@ -27,16 +27,25 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     {
         if (itemInSlot == null || itemInSlot.itemData.itemType == ItemType.Material)
             return;
-        
-        if(itemInSlot.itemData.itemType == ItemType.Consumable)
+
+        bool alternativeInput = Input.GetKey(KeyCode.LeftControl);
+
+        if (alternativeInput)
         {
-            if (itemInSlot.itemEffect.CanBeUse() == false) return;
-                
-            inventory.TryUseItem(itemInSlot);
+            inventory.RemoveOneItem(itemInSlot);
         }
         else
-            inventory.TryEquipItem(itemInSlot);
-        
+        {
+            if (itemInSlot.itemData.itemType == ItemType.Consumable)
+            {
+                if (itemInSlot.itemEffect.CanBeUse() == false) return;
+
+                inventory.TryUseItem(itemInSlot);
+            }
+            else
+                inventory.TryEquipItem(itemInSlot);
+        }
+
         if (itemInSlot == null)
             ui.itemToolTip.ShowTooltip(false, null);
     }

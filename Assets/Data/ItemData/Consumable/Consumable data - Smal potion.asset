@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 100
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 5
+  itemRarity: 323
+  dropChane: 68.2
+  maxDropChance: 73.1
   itemName: Small potion
   itemIcon: {fileID: -943602325, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4

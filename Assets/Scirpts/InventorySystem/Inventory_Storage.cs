@@ -114,7 +114,7 @@ public class Inventory_Storage : Inventory_Base
                 //nếu không có dòng khởi tạo vật phẩm mới này, việc transfer item giữa inventory_player và stprage là cùng 1 item reference xuyên suốt
                 //vậy nên việc khởi tạo 1 var mới là cần thiết để nó riêng biệt hẳn giữa 2 bên.
                 var itemToTransfer = new Inventory_Item(item.itemData); 
-                playerInventory.RemoveItem(item);
+                playerInventory.RemoveOneItem(item);
                 AddItem(itemToTransfer);
             }
         }
@@ -131,7 +131,7 @@ public class Inventory_Storage : Inventory_Base
             if (CanAddItem(item))
             {
                 var itemToTransfer = new Inventory_Item(item.itemData);
-                RemoveItem(item);
+                RemoveOneItem(item);
                 playerInventory.AddItem(itemToTransfer);
             }
         }

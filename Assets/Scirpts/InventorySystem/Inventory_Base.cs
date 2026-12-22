@@ -25,7 +25,7 @@ public class Inventory_Base : MonoBehaviour
         if (consumable.stackSize > 1)
             consumable.RemoveStack();
         else 
-            RemoveItem(consumable);
+            RemoveOneItem(consumable);
         
         OnInventoryChange?.Invoke();
     }
@@ -67,14 +67,26 @@ public class Inventory_Base : MonoBehaviour
     // }
     
     //so we do this to remove one by one
-    public void RemoveItem(Inventory_Item itemToRemove)
+    public void RemoveOneItem(Inventory_Item itemToRemove)
     {
         Inventory_Item itemInInventory = itemsList.Find(item => item == itemToRemove);
+        if (itemInInventory == null)
+            return;
+
         if (itemInInventory.stackSize > 1)
             itemInInventory.RemoveStack();
         else
             itemsList.Remove(itemToRemove);
         OnInventoryChange?.Invoke();
+    }
+
+    public void RemoveFullStack(Inventory_Item itemToRemove)
+    {
+        int stackCount = itemToRemove.stackSize;
+        for (int i = 0; i < stackCount; i++)
+        {
+            RemoveOneItem(itemToRemove);
+        }
     }
 
     public Inventory_Item FindItem(ItemDataSO itemData)

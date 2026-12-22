@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 50
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 50
+  itemRarity: 162
+  dropChane: 84.3
+  maxDropChance: 100
   itemName: Skin
   itemIcon: {fileID: -1285471961, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0

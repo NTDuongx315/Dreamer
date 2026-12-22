@@ -31,7 +31,7 @@ public class UI_MerchantSlot : UI_ItemSlot
         
         else if (slotType == MerchantSlotType.MerchantSlot)
         {
-            if (rightButton) return;
+            if (leftButton) return;
 
             bool fullstack = Input.GetKey(KeyCode.LeftControl);
             merchant.TryBuyItem(itemInSlot, fullstack);
@@ -47,7 +47,7 @@ public class UI_MerchantSlot : UI_ItemSlot
         if (slotType == MerchantSlotType.MerchantSlot)
             ui.itemToolTip.ShowToolTip(true, rect, itemInSlot, true, true);
         else
-            ui.itemToolTip.ShowToolTip(true,rect, itemInSlot);
+            ui.itemToolTip.ShowToolTip(true,rect, itemInSlot, false,true);
     }
 
     public void SetupMerchantUI(Inventory_Shop merchant) => this.merchant = merchant;

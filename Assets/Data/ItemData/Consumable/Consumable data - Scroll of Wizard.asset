@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 100
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 5
+  itemRarity: 461
+  dropChane: 54.4
+  maxDropChance: 68.3
   itemName: Scroll of Wizard
   itemIcon: {fileID: 876362670, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4

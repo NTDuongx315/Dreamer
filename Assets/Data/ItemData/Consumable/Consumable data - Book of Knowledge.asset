@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 5000
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 5
+  itemRarity: 737
+  dropChane: 26.8
+  maxDropChance: 37.7
   itemName: Book of Knowledge
   itemIcon: {fileID: 1652463332, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4

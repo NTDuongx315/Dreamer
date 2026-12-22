@@ -50,7 +50,7 @@ public class Inventory_Player : Inventory_Base
         slot.equipedItem.AddItemEffect(player);
         
         player.health.SetHealthPercent(savedHealthPercent);
-        RemoveItem(itemToEquip);
+        RemoveOneItem(itemToEquip);
     }
 
     public void UnequipItem(Inventory_Item itemToUnequip, bool replacingItem = false)

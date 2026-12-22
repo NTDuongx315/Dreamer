@@ -11,6 +11,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     private Entity_VFX entityVFX;
     private Entity entity;
     private Entity_Stats entityStats;
+    private Entity_DropManager dropManager;
     
     [SerializeField] protected float currentHealth;
     public bool isDead { get; private set; }
@@ -35,6 +36,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         entity =  GetComponent<Entity>();
         healthBar = GetComponentInChildren<Slider>();
         entityStats = GetComponent<Entity_Stats>();
+        dropManager = GetComponent<Entity_DropManager>();
         SetupHealth();
     }
 
@@ -94,6 +96,7 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     {
         isDead = true;
         entity.EntityDeath();
+        dropManager.DropItems();
     }
     
     private void UpdateHealthBar()

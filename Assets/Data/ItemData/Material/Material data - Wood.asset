@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 30
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 50
+  itemRarity: 186
+  dropChane: 81.9
+  maxDropChance: 100
   itemName: Wood
   itemIcon: {fileID: -192021692, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0

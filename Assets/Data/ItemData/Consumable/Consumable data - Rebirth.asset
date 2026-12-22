@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 3000
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 4
+  itemRarity: 796
+  dropChane: 19.8
+  maxDropChance: 19.8
   itemName: Rebirth
   itemIcon: {fileID: 2139463255, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 4

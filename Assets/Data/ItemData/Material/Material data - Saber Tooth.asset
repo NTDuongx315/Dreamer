@@ -15,6 +15,9 @@ MonoBehaviour:
   itemPrice: 150
   minStackSizeAtShop: 1
   maxStackSizeAtShop: 50
+  itemRarity: 790
+  dropChane: 21.5
+  maxDropChance: 100
   itemName: Saber Tooth
   itemIcon: {fileID: -866951005, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 0

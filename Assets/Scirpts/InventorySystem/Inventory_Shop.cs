@@ -42,7 +42,7 @@ public class Inventory_Shop : Inventory_Base
             }
             
             inventory.gold -= itemToBuy.buyPrice;
-            RemoveItem(itemToBuy);
+            RemoveOneItem(itemToBuy);
         }
         
         TriggerUpdateUI();
@@ -59,7 +59,7 @@ public class Inventory_Shop : Inventory_Base
             inventory.gold += sellPrice;
             
             // var itemToRemove = new Inventory_Item(itemToSell.itemData);
-            inventory.RemoveItem(itemToSell);
+            inventory.RemoveOneItem(itemToSell);
 
         }
         

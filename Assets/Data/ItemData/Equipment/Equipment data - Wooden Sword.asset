@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e140cb41a4cd4942ae024637128aa9a, type: 3}
   m_Name: Equipment data - Wooden Sword
   m_EditorClassIdentifier: 
+  itemPrice: 100
+  minStackSizeAtShop: 1
+  maxStackSizeAtShop: 1
+  itemRarity: 968
+  dropChane: 3.7
+  maxDropChance: 70.1
   itemName: Wooden Sword
   itemIcon: {fileID: -1982534906, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   itemType: 1
