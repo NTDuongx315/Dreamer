@@ -21,7 +21,7 @@ public class Skill_ObjectTimeEcho : Skill_ObjectBase
     {
         this.echoManager = echoManager;
         maxAttack = forceAttack ? 1 : echoManager.GetMaxAttack();
-        playerStats = echoManager.player.stat;
+        playerStats = echoManager.player.stats;
         damageScale = echoManager.damageScaleData;
         playerTransform = echoManager.transform.root;
         playerHealth = echoManager.player.health;

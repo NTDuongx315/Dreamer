@@ -6,6 +6,7 @@ using Random = UnityEngine.Random;
 public class Entity_Health : MonoBehaviour, IDamagAble
 {
     public event Action OnTakingDamage;
+    public event Action OnHealthUpdate;
     
     private Slider healthBar;
     private Entity_VFX entityVFX;
@@ -44,6 +45,8 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     {
         if(entityStats == null) return;
         currentHealth = entityStats.GetMaxHealth();
+        OnHealthUpdate += UpdateHealthBar;
+        
         UpdateHealthBar();
 
         //a function that call a method with the given repeat rate
@@ -72,15 +75,16 @@ public class Entity_Health : MonoBehaviour, IDamagAble
         
         currentHealth = Mathf.Min(newHealth, maxHealth); // currentHealth return newhealth as newHealth is less than maxHealth
         //but there is a case where newHealth + amount that greater than maxHealth which is not correct so it return maxHealth.
-        UpdateHealthBar();
+        OnHealthUpdate?.Invoke();
     }
     
     public void ReduceHealth(float damage)
     {
         if(isDead) return;
-        entityVFX?.PlayOnDamageVFx();
         currentHealth -= damage;
-        UpdateHealthBar();
+        
+        entityVFX?.PlayOnDamageVFx();
+        OnHealthUpdate?.Invoke();
         if (currentHealth <= 0) Die();
     }
     
@@ -89,8 +93,10 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     public void SetHealthPercent(float percent)
     {
         currentHealth = entityStats.GetMaxHealth() * Mathf.Clamp01(percent);
-        UpdateHealthBar();
-    }        
+        OnHealthUpdate?.Invoke();
+    }
+
+    public float GetCurrentHealth() => currentHealth;
 
     protected virtual void Die()
     {

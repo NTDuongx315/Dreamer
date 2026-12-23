@@ -9,7 +9,7 @@ public class ItemEffect_Healing : ItemEffect_DataSO
     {
         Player player = FindFirstObjectByType<Player>();
         
-        float healAmount = player.stat.GetMaxHealth() * healPercent;
+        float healAmount = player.stats.GetMaxHealth() * healPercent;
         
         player.health.IncreaseHealth(healAmount);
     }

@@ -18,7 +18,7 @@ public class Inventory_Player : Inventory_Base
 
     public void TryEquipItem(Inventory_Item item)
     {
-        Inventory_Item inventoryItem = FindItem(item.itemData);
+        Inventory_Item inventoryItem = FindItem(item);
         var matchingSlots = equipList.FindAll(slot => slot.slotType == item.itemData.itemType);
 
         if (matchingSlots.Count == 0) return;
@@ -46,7 +46,7 @@ public class Inventory_Player : Inventory_Base
         float savedHealthPercent = player.health.GetHealthPercent();
         
         slot.equipedItem = itemToEquip;
-        slot.equipedItem.AddModifiers(player.stat);
+        slot.equipedItem.AddModifiers(player.stats);
         slot.equipedItem.AddItemEffect(player);
         
         player.health.SetHealthPercent(savedHealthPercent);
@@ -64,7 +64,7 @@ public class Inventory_Player : Inventory_Base
         if (slotToUnequip != null)
             slotToUnequip.equipedItem = null;
         
-        itemToUnequip.RemoveModifiers(player.stat);
+        itemToUnequip.RemoveModifiers(player.stats);
         itemToUnequip.RemoveItemEffect();
         
         player.health.SetHealthPercent(savedHealthPercent);

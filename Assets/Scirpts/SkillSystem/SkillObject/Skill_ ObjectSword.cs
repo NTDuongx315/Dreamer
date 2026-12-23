@@ -25,7 +25,7 @@ public class Skill_ObjectSword : Skill_ObjectBase
         
         this.swordManager = swordManager;
 
-        playerStats = swordManager.player.stat;
+        playerStats = swordManager.player.stats;
         damageScale = swordManager.damageScaleData;
     }
 

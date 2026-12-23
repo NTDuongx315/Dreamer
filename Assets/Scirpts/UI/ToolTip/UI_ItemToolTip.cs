@@ -31,7 +31,7 @@ public class UI_ItemToolTip : UI_Tooltip
         itemInfo.text = itemToShow.GetItemInfo();
 
         string color = GetColorByRarity(itemToShow.itemData.itemRarity);
-        // itemName.text = GetColoredText(color,itemToShow.itemData.itemName);
+        itemName.text = GetColoredText(color,itemToShow.itemData.itemName);
     }
     
     private string GetColorByRarity(int rarity)

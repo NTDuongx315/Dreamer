@@ -1,12 +1,24 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class Inventory_Storage : Inventory_Base
 {
     public Inventory_Player playerInventory {get; private set;}
     public List<Inventory_Item> materialStash;
+
+    public void CraftItem(Inventory_Item itemToCraft)
+    {
+        ConsumeMaterials(itemToCraft);
+        playerInventory.AddItem(itemToCraft);
+    }
     
-    public void ConsumeMaterials(Inventory_Item itemToCraft)
+    public bool CanCraftItem(Inventory_Item itemToCraft)
+    {
+        return haveEnoughMaterials(itemToCraft) && playerInventory.CanAddItem(itemToCraft);
+    }
+    
+    private void ConsumeMaterials(Inventory_Item itemToCraft)
     {
         foreach (var requiredItem in itemToCraft.itemData.craftRecipe)
         {
@@ -44,7 +56,7 @@ public class Inventory_Storage : Inventory_Base
         return consumeAmount; 
     }
 
-    public bool haveEnoughMaterials(Inventory_Item itemToCraft)
+    private bool haveEnoughMaterials(Inventory_Item itemToCraft)
     {
         foreach (var requireMaterial in itemToCraft.itemData.craftRecipe)
         {
@@ -80,7 +92,7 @@ public class Inventory_Storage : Inventory_Base
         return amount;
     }
     
-    public Inventory_Item StackableInStash(Inventory_Item itemToAdd)
+    private Inventory_Item StackableInStash(Inventory_Item itemToAdd)
     {
         List<Inventory_Item> stackableItems = materialStash.FindAll(item => item.itemData == itemToAdd.itemData);
 
@@ -98,7 +110,13 @@ public class Inventory_Storage : Inventory_Base
         if (stackableItem != null)
             stackableItem.AddStack();
         else
-            materialStash.Add(itemToAdd);
+        {
+            var newItemToAdd= new Inventory_Item(itemToAdd.itemData);
+            materialStash.Add(newItemToAdd);
+        }
+        
+        TriggerUpdateUI();
+        materialStash = materialStash.OrderBy(item => item.itemData.name).ToList();
     }
      
     public void SetInventory(Inventory_Player inventory) => playerInventory = inventory; //with this function, it can help to know which inventory is storage or player_inventory

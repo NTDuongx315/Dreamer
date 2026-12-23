@@ -27,7 +27,7 @@ public class Skill_ObjectShard : Skill_ObjectBase
     public void SetUpShard(Skill_Shard shard)
     {
         this.shardManage = shard;
-        playerStats = shard.player.stat;
+        playerStats = shard.player.stats;
         damageScale = shard.damageScaleData;
         
         Invoke(nameof(Explode), shard.GetDetonateTime());
@@ -36,7 +36,7 @@ public class Skill_ObjectShard : Skill_ObjectBase
     public void SetUpShard(Skill_Shard shard, float detonateTime, bool canMove, float shardSpeed, Transform target = null)
     {
         this.shardManage = shard;
-        playerStats = shard.player.stat;
+        playerStats = shard.player.stats;
         damageScale = shard.damageScaleData;
         
         Invoke(nameof(Explode), detonateTime);

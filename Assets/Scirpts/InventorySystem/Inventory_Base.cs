@@ -89,9 +89,9 @@ public class Inventory_Base : MonoBehaviour
         }
     }
 
-    public Inventory_Item FindItem(ItemDataSO itemData)
+    public Inventory_Item FindItem(Inventory_Item itemToFind)
     {
-        return itemsList.Find(item => item.itemData == itemData);
+        return itemsList.Find(item => item == itemToFind);
     }
     
     public void TriggerUpdateUI() => OnInventoryChange?.Invoke();

@@ -24,11 +24,10 @@ public class UI_CraftPreview : MonoBehaviour
     public void ConfirmCraft()
     {
         if (itemToCraft == null) return;
-        if (storage.haveEnoughMaterials(itemToCraft) && storage.playerInventory.CanAddItem(itemToCraft))
-        {
-            storage.ConsumeMaterials(itemToCraft);
-            storage.playerInventory.AddItem(itemToCraft);
-        }
+        
+        if (storage.CanCraftItem(itemToCraft))
+            storage.CraftItem(itemToCraft);
+        
         UpdateCraftPreviewSlots();
     }
     
