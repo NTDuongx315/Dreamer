@@ -35,14 +35,24 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         gameObject.name = "UI_TreeNode_" + skillData.name;
     }
 
-    private void Awake()
+    private void GetComponents()  
     {
-        skillTree = GetComponentInParent<UI_SkillTree>();
+        skillTree = GetComponentInParent<UI_SkillTree>(true);
         ui = GetComponentInParent<UI>();
         rect = GetComponent<RectTransform>();
         connectHandler = GetComponent<UI_TreeConnectHandler>();
-        
+    }
+
+    private void Start()
+    {
         UpdateIconColor(GetColorByHex(lockedColorHex));
+        UnlockDefaultSkill();
+    }
+
+    public void UnlockDefaultSkill()
+    {
+        GetComponents();
+        if (skillData.unlockbyDefault) Unlock(); 
         // if (skillData.unlockbyDefault) Unlock();
         // why does this line of code not working? By default, the Awake function will always go first which means 
         // skilltree will be assign, then ui then rect then connectHandler then UpdateIcon and then Unlock. But the problem is
@@ -51,11 +61,6 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         // tkae a good look at the Unlock function, there is a line "skillTree.skillManager..." which contains skillManager
         // that not yet have access because of the skillTree which makes the function fail at this point.
         // To fix this, just make sure the Awake is finished before calling Unlock function so that we use Start.
-    }
-
-    private void Start()
-    {
-        if (skillData.unlockbyDefault) Unlock();   
     }
     
     public bool CanBeUnlock()
@@ -96,6 +101,9 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     
     private void Unlock()
     {
+        if (isUnlocked)
+            return;
+        
         //find the player_skillmanager path then unlock skill on skill manager
         isUnlocked = true;
         UpdateIconColor(Color.white);
@@ -103,7 +111,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         LockConflictNode();
         connectHandler.ConnectionImageUnlocked(true);
         
-        skillTree.skillManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData.upgradeData);
+        skillTree.skillManager.GetSkillByType(skillData.skillType).SetSkillUpgrade(skillData);
     }
 
     private void LockConflictNode()
@@ -139,7 +147,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     
     public void OnPointerEnter(PointerEventData eventData)
     {
-        ui.skillToolTip.ShowTooltip(true, rect, this);
+        ui.skillToolTip.ShowTooltip(true, rect, skillData, this);
 
         if (isLocked || isUnlocked) return;
         TogleNodeHighlight(true);

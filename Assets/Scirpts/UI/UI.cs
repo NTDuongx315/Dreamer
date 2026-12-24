@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class UI : MonoBehaviour
 {
+
+    #region UI Component
     public UI_SkillToolTip skillToolTip {get; private set;}
     public UI_ItemToolTip itemToolTip {get; private set;}
     public UI_StatToolTip statToolTip {get; private set;}
@@ -15,6 +17,9 @@ public class UI : MonoBehaviour
     public UI_Craft craftUI {get; private set;}
     
     public UI_Merchant merchantUI {get; private set;}
+    public UI_InGame inGameUI {get; private set;}
+
+    #endregion
     
     private bool skillTreeEnable;
     private bool inventoryEnable;
@@ -30,11 +35,17 @@ public class UI : MonoBehaviour
         storageUI = GetComponentInChildren<UI_Storage>(true);
         craftUI = GetComponentInChildren<UI_Craft>(true);
         merchantUI = GetComponentInChildren<UI_Merchant>(true);
+        inGameUI = GetComponentInChildren<UI_InGame>(true);
         
         skillTreeEnable = skillTreeUI.gameObject.activeSelf;
         inventoryEnable = inventoryUI.gameObject.activeSelf;
     }
-    
+
+    private void Start()
+    {
+        skillTreeUI.UnlockDefaultSkills();
+    }
+
     public void SwitchOffAllTooltips()
     {
         itemToolTip.ShowTooltip(false, null);

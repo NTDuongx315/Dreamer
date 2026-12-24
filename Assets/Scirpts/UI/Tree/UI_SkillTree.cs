@@ -4,11 +4,21 @@ public class UI_SkillTree : MonoBehaviour
 {
     [SerializeField] private int skillPoint;
     [SerializeField] private UI_TreeConnectHandler[] parentNodes;
+    private UI_TreeNode[] allNodes;
     public Player_SkillManager skillManager { get; private set; }
 
-    private void Awake()
+    private void Start()
     {
+        UpdateAllConnections();
+    }
+
+    public void UnlockDefaultSkills()
+    {
+        allNodes = GetComponentsInChildren<UI_TreeNode>(true);
         skillManager = FindAnyObjectByType<Player_SkillManager>();
+        
+        foreach(var node in allNodes)
+            node.UnlockDefaultSkill();
     }
 
     [ContextMenu("Tay Tuy")]
@@ -20,11 +30,6 @@ public class UI_SkillTree : MonoBehaviour
     public bool EnoughPoint(int cost) => skillPoint >= cost;
     public void RemoveSkillPoint(int cost) => skillPoint -= cost;
     public void AddSkillPoint(int points) => skillPoint += points;
-
-    private void Start()
-    {
-        UpdateAllConnections();
-    }
 
     [ContextMenu("Update")]
     public void UpdateAllConnections()

@@ -47,17 +47,23 @@ public class UI_SkillToolTip : UI_Tooltip
         skilltree = ui.GetComponentInChildren<UI_SkillTree>(true);
     }
 
-    public void ShowTooltip(bool show, RectTransform targetRect, UI_TreeNode node)
+    public void ShowTooltip(bool show, RectTransform targetRect, Skill_DataSO skillData, UI_TreeNode node)
     {
         base.ShowTooltip(show, targetRect);
 
         if (!show) return;
-        skillname.text = node.skillData.name;
-        skilldescription.text = node.skillData.description;
-        skillCooldown.text = "Cooldown: " + node.skillData.upgradeData.cooldown + "s";
+        skillname.text = skillData.name;
+        skilldescription.text = skillData.description;
+        skillCooldown.text = "Cooldown: " + skillData.upgradeData.cooldown + "s";
+
+        if (node == null)
+        {
+            skillRequirement.text = "";
+            return;
+        }
         
         string skillLockedText = $"<color={importantnfoHex}> {lockedSkillText} </color>";
-        string requirements = node.isLocked? skillLockedText: GetRequirements(node.skillData.cost, node.neededNodes, node.conflictNodes);
+        string requirements = node.isLocked? skillLockedText: GetRequirements(skillData.cost, node.neededNodes, node.conflictNodes);
         
         skillRequirement.text = requirements;
     }

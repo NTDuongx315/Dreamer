@@ -25,11 +25,14 @@ public class Skill_Base : MonoBehaviour
         
     }
 
-    public void SetSkillUpgrade(UpgradeData upgrade)
+    public void SetSkillUpgrade(Skill_DataSO skillData)
     {
+        UpgradeData upgrade = skillData.upgradeData;
         upgradeType = upgrade.upgradeType; //assign upgrade to the skillUpgradeType
         cooldown = upgrade.cooldown;
         damageScaleData = upgrade.damageScale;
+        
+        player.ui.inGameUI.GetSkillSlot(skillType).SetupSkillSlot(skillData);
         ResetCooldown();
     }
 
@@ -44,11 +47,20 @@ public class Skill_Base : MonoBehaviour
     protected bool Unlocked(SkillUpgradeType upgradeCheck) => upgradeType == upgradeCheck;
     
     protected bool OnCoolDown() => Time.time < lastTimeUsed + cooldown; // return true when still on cooldown
-    public void SetSkillOnCooldown() => lastTimeUsed = Time.time;
-    
+    public void SetSkillOnCooldown()
+    {
+        player.ui.inGameUI.GetSkillSlot(skillType).StartCooldown(cooldown);
+        lastTimeUsed = Time.time;
+    }
+
     // assigned a value to the cooldownReduction so the cooldown can be reduced faster for example, a skill got 4 seconds on cooldown
     // and you consider a function where each hit the enemy will reduce the cooldown time by 0.3 second so the 0.3
     // is what cooldownReduction.
     public void ReduceCooldownBy(float cooldownReduction) => lastTimeUsed = lastTimeUsed + cooldownReduction;
-    public void ResetCooldown() => lastTimeUsed = Time.time - cooldown;
+
+    public void ResetCooldown()
+    {
+        player.ui.inGameUI.GetSkillSlot(skillType).ResetCooldown();
+        lastTimeUsed = Time.time - cooldown; 
+    } 
 }

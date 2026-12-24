@@ -16,7 +16,7 @@ MonoBehaviour:
   description: throw sword
   icon: {fileID: 450330814, guid: c8fd6b2b0fb0aa54db456725be9ef3ab, type: 3}
   cost: 4
-  unlockbyDefault: 1
+  unlockbyDefault: 0
   skillType: 3
   upgradeData:
     upgradeType: 11
