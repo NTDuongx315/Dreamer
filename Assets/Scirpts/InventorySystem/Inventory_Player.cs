@@ -1,19 +1,46 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class Inventory_Player : Inventory_Base
 {
+    public event Action<int, Inventory_Item> OnQuickSlotUsed;
     public int gold = 10000;
     
     private Player player;
     public List<Inventory_EquipmentSlot> equipList;
     public Inventory_Storage storage { get; private set; }
 
+    [Header("Quick Item Slot")] 
+    [SerializeField] private Inventory_Item[] quickItems = new Inventory_Item[2];
+
     protected override void Awake()
     {
         base.Awake();
         player = GetComponent<Player>();
         storage = FindFirstObjectByType<Inventory_Storage>();
+    }
+
+    public void SetQuickItemInSlot(int slotNumber, Inventory_Item itemToSet)
+    {
+        quickItems[slotNumber - 1] = itemToSet;
+        OnQuickSlotUsed?.Invoke(slotNumber - 1, itemToSet);
+    }
+
+    public void TryUseItemInSlot(int passedSlotnumber)
+    {//ví dụ đang có 2 stack small potion bên trong inventory 
+        int slotnumber = passedSlotnumber - 1; //asigned stack1 vào quickslot đầu tiên 
+        var itemToUse = quickItems[slotnumber];
+        if (itemToUse == null) return;
+        
+        TryUseItem(itemToUse); //sử dụng stack item đó sẽ có 2 trường hợp, 1 đó là dùng xong nhưng stack item đó vẫn còn thì tiếp  tục --
+
+        if (FindItem(itemToUse) == null) //trường hợp 2 là khi dùng vừa hết stack1 hay finditem(itemtouse) == null
+        {// note ở đây là, hàm finditem sẽ return về item theo dạng là object ví dụ stack1 và stack2 dù cùng là samll potion nhưng vẫn là 2 object riêng
+            quickItems[slotnumber] = FindSameItem(itemToUse);// stack1 hết thì kiểm tra xem còn stack nào mà cũng là small potion không thì asigned lại vào quickslot dùng tiếp.
+        }
+        
+        OnQuickSlotUsed?.Invoke(slotnumber, quickItems[slotnumber]);
     }
 
     public void TryEquipItem(Inventory_Item item)

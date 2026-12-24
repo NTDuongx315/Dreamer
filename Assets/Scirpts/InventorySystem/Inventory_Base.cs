@@ -84,14 +84,17 @@ public class Inventory_Base : MonoBehaviour
     {
         int stackCount = itemToRemove.stackSize;
         for (int i = 0; i < stackCount; i++)
-        {
             RemoveOneItem(itemToRemove);
-        }
     }
 
     public Inventory_Item FindItem(Inventory_Item itemToFind)
     {
         return itemsList.Find(item => item == itemToFind);
+    }
+
+    public Inventory_Item FindSameItem(Inventory_Item itemToFind)
+    {
+        return itemsList.Find(item => item.itemData == itemToFind.itemData);
     }
     
     public void TriggerUpdateUI() => OnInventoryChange?.Invoke();

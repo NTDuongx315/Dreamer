@@ -11,8 +11,8 @@ public class Player : Entity
     public Player_VFX vfx { get; private set; }
     public Entity_Health health { get; private set; }
     public Entity_StatusHandler statusHandler { get; private set; }
-    
     public PLayer_Combat combat { get; private set; }
+    public Inventory_Player inventory { get; private set; }
 
     #region StateVar
     public PlayerIdleState idleState { get; private set; }
@@ -73,6 +73,7 @@ public class Player : Entity
         statusHandler = GetComponent<Entity_StatusHandler>();
         SkillManager = GetComponent<Player_SkillManager>();
         combat = GetComponent<PLayer_Combat>();
+        inventory = GetComponent<Inventory_Player>();
         
         input = new PlayerInputSet();
         
@@ -191,9 +192,15 @@ public class Player : Entity
         
         input.Player.Movement.performed += ctx => moveInput = ctx.ReadValue<Vector2>();
         input.Player.Movement.canceled += ctx => moveInput = Vector2.zero;
+        
         input.Player.Spell.performed += ctx => SkillManager.shard.TryUseSkill();
         input.Player.Spell.performed += ctx => SkillManager.timeEcho.TryUseSkill();
+        
         input.Player.Interact.performed += ctx => TryInteract();
+
+        input.Player.QuickItemSlot_1.performed += ctx => inventory.TryUseItemInSlot(1);
+        input.Player.QuickItemSlot_2.performed += ctx => inventory.TryUseItemInSlot(2);
+        
         input.Player.ToggleSkillTreeUI.performed += ctx => ui.ToggleSkillTree();
         input.Player.ToggleInventoryUI.performed += ctx => ui.ToggleInventory();
     }
