@@ -24,7 +24,7 @@ public class UI_SkillToolTip : UI_Tooltip
 
     public void LockedSkillEffect()
     {
-        if(textEffectCo != null) StopCoroutine(textEffectCo);
+        StopLockedSkillEffect();
         textEffectCo = StartCoroutine(textBlinkEffectCo(skillRequirement, .15f, 3));
     }
 
@@ -38,6 +38,11 @@ public class UI_SkillToolTip : UI_Tooltip
             text.text = $"<color={importantnfoHex}> Skill Lock: </color>";
             yield return new WaitForSeconds(blinkInterval);
         }
+    }
+
+    public void StopLockedSkillEffect()
+    {
+        if(textEffectCo != null) StopCoroutine(textEffectCo);
     }
 
     protected override void Awake()

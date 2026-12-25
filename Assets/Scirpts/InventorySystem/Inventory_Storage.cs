@@ -94,14 +94,8 @@ public class Inventory_Storage : Inventory_Base
     
     private Inventory_Item StackableInStash(Inventory_Item itemToAdd)
     {
-        List<Inventory_Item> stackableItems = materialStash.FindAll(item => item.itemData == itemToAdd.itemData);
+        return materialStash.Find(item => item.itemData == itemToAdd.itemData && item.CanAddStack());
 
-        foreach (var stackable in stackableItems)
-        {
-            if (stackable.CanAddStack())
-                return stackable;
-        }
-        return null;
     }
 
     public void AddMaterialToStash(Inventory_Item itemToAdd)

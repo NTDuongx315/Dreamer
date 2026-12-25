@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class UI_Merchant : MonoBehaviour
@@ -5,9 +6,12 @@ public class UI_Merchant : MonoBehaviour
     private Inventory_Player inventory;
     private Inventory_Shop merchant;
 
+    [SerializeField] private TextMeshProUGUI gold;
+    [Space]
     [SerializeField] private UI_ItemSlotParent merchantSlots;
     [SerializeField] private UI_ItemSlotParent inventorySlots;
     [SerializeField] private UI_EquipSlotParent uiEquipSlotParent;
+    
     
     public void SetupMerchantUI(Inventory_Shop merchant, Inventory_Player inventory)
     {
@@ -33,5 +37,6 @@ public class UI_Merchant : MonoBehaviour
         inventorySlots.UpdateSlots(inventory.itemsList);
         merchantSlots.UpdateSlots(merchant.itemsList);
         uiEquipSlotParent.UpdateEquipmentSlots(inventory.equipList);
+        gold.text = inventory.gold.ToString("N0") + "g.";
     }
 }

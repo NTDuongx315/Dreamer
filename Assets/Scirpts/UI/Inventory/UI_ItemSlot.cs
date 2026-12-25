@@ -13,6 +13,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     protected Inventory_Player inventory;
         
     [Header("Ui Slot Item")] 
+    [SerializeField] protected GameObject defaultIcon;
     [SerializeField] protected Image itemIcon;
     [SerializeField] protected TextMeshProUGUI itemStackSize;
 
@@ -64,13 +65,17 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     public void UpdateSlot(Inventory_Item item)
     {
         itemInSlot = item;
+        
+        if(defaultIcon != null)
+            defaultIcon.gameObject.SetActive(itemInSlot == null);
+        
         if (itemInSlot == null) //UI item slot is null
         {
             itemStackSize.text = "";
             itemIcon.color = Color.clear;
             return;
         }
-
+        
         Color color = Color.white; color.a = .9f;
         itemIcon.color = color;
         itemIcon.sprite = itemInSlot.itemData.itemIcon;

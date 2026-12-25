@@ -45,7 +45,9 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private void Start()
     {
-        UpdateIconColor(GetColorByHex(lockedColorHex));
+        if(!isUnlocked)
+            UpdateIconColor(GetColorByHex(lockedColorHex));
+        
         UnlockDefaultSkill();
     }
 
@@ -164,6 +166,7 @@ public class UI_TreeNode : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     public void OnPointerExit(PointerEventData eventData)
     { 
         ui.skillToolTip.ShowTooltip(false, null);
+        ui.skillToolTip.StopLockedSkillEffect();
 
         if (isLocked || isUnlocked) return;
         TogleNodeHighlight(false);

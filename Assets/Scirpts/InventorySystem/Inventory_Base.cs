@@ -40,14 +40,7 @@ public class Inventory_Base : MonoBehaviour
 
     public Inventory_Item FindStackable(Inventory_Item itemToAdd)
     {
-        List<Inventory_Item> stackableItems = itemsList.FindAll(item => item.itemData == itemToAdd.itemData);
-
-        foreach (var stackableItem in stackableItems)
-        {
-            if (stackableItem.CanAddStack())
-                return stackableItem;
-        }
-        return null;
+        return itemsList.Find(item => item.itemData == itemToAdd.itemData);
     }
     
     public void AddItem(Inventory_Item itemToAdd)

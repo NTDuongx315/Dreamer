@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class UI_Inventory : MonoBehaviour
@@ -8,6 +9,7 @@ public class UI_Inventory : MonoBehaviour
 
     [SerializeField] private UI_ItemSlotParent itemSlotParent;
     [SerializeField] private UI_EquipSlotParent uiEquipSlotParent;
+    [SerializeField] private TextMeshProUGUI gold;
     
     private void Awake()
     {
@@ -21,5 +23,6 @@ public class UI_Inventory : MonoBehaviour
     {
         itemSlotParent.UpdateSlots(inventory.itemsList);
         uiEquipSlotParent.UpdateEquipmentSlots(inventory.equipList);
+        gold.text = inventory.gold.ToString("N0") + "g.";
     }
 }
