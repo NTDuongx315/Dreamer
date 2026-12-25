@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class UI : MonoBehaviour
 {
+    [SerializeField] private GameObject[] uiElements;
+    public bool alternativeInput { get; private set; }
+    private PlayerInputSet input;
 
     #region UI Component
     public UI_SkillToolTip skillToolTip {get; private set;}
@@ -18,6 +21,8 @@ public class UI : MonoBehaviour
     
     public UI_Merchant merchantUI {get; private set;}
     public UI_InGame inGameUI {get; private set;}
+    
+    public UI_Options optionsUI {get; private set;}
 
     #endregion
     
@@ -36,6 +41,7 @@ public class UI : MonoBehaviour
         craftUI = GetComponentInChildren<UI_Craft>(true);
         merchantUI = GetComponentInChildren<UI_Merchant>(true);
         inGameUI = GetComponentInChildren<UI_InGame>(true);
+        optionsUI = GetComponentInChildren<UI_Options>(true);
         
         skillTreeEnable = skillTreeUI.gameObject.activeSelf;
         inventoryEnable = inventoryUI.gameObject.activeSelf;
@@ -45,26 +51,132 @@ public class UI : MonoBehaviour
     {
         skillTreeUI.UnlockDefaultSkills();
     }
+    public void SetupControlUI(PlayerInputSet inputSet)
+    {
+        input = inputSet;
+        
+        input.UI.ToggleSkillTreeUI.performed += ctx => ToggleSkillTree();
+        input.UI.ToggleInventoryUI.performed += ctx => ToggleInventory();
 
-    public void SwitchOffAllTooltips()
+        input.UI.AlternativeInput.performed += ctx => alternativeInput = true;
+        input.UI.AlternativeInput.canceled += ctx => alternativeInput = false;
+
+        input.UI.ToggleOptionUI.performed += ctx =>
+        {
+            foreach (var element in uiElements)
+            {
+                if (element.activeSelf)
+                {
+                    SwitchToInGameUI();
+                    return;
+                }
+            }
+
+            OpenOptionUI();
+        };
+    }
+
+    private void StopPlayerControls(bool stopControls) //disable player controls when any UI is open
+    {
+        if(stopControls)
+            input.Player.Disable();
+        else 
+            input.Player.Enable();
+    }
+
+    private void StopPlayerControlsIfNeeded()
+    {
+        foreach (var element in uiElements)
+        {
+            if (element.activeSelf)
+            {
+                StopPlayerControls(true);
+                return;
+            }
+        }
+        StopPlayerControls(false);  //because the skillTreeEnable is true means gameObject active so
+                                    //follow the logic of the stopPlayer function, it also means disable player input
+    }
+
+    public void ToggleSkillTree()
+    {
+        skillTreeUI.transform.SetAsLastSibling();
+        SetToolTipsAsLastSibling();
+        
+        skillTreeEnable = !skillTreeEnable;
+        skillTreeUI.gameObject.SetActive(skillTreeEnable);
+        HideAllTooltips();
+        
+        StopPlayerControlsIfNeeded();  
+    }
+
+    public void ToggleInventory()
+    {
+        inventoryUI.transform.SetAsLastSibling();
+        SetToolTipsAsLastSibling();
+        
+        inventoryEnable = !inventoryEnable;
+        inventoryUI.gameObject.SetActive(inventoryEnable);
+        HideAllTooltips();
+        
+        StopPlayerControlsIfNeeded();
+    }
+
+    public void OpenOptionUI()
+    {
+        foreach(var element in uiElements)
+            element.gameObject.SetActive(false);
+        
+        HideAllTooltips();
+        StopPlayerControls(true);
+        optionsUI.gameObject.SetActive(true);
+    }
+
+    public void SwitchToInGameUI()
+    {
+        foreach(var element in uiElements)
+            element.gameObject.SetActive(false);
+        
+        HideAllTooltips();
+        StopPlayerControls(false);
+        inGameUI.gameObject.SetActive(true);
+        
+        skillTreeEnable = false;
+        inventoryEnable = false;
+    }
+
+    public void OpenStorageUI(bool openStorageUI)
+    {
+        storageUI.gameObject.SetActive(openStorageUI);
+        StopPlayerControls(openStorageUI);
+
+        if (!openStorageUI)
+        {
+            craftUI.gameObject.SetActive(false);
+            HideAllTooltips();
+        }
+    }
+
+    public void OpenMerchantUI(bool openMerchantUI)
+    {
+        merchantUI.gameObject.SetActive(openMerchantUI);
+        StopPlayerControls(openMerchantUI);
+        
+        if(!merchantUI)
+            HideAllTooltips();
+    }
+    
+    public void HideAllTooltips()
     {
         itemToolTip.ShowTooltip(false, null);
         skillToolTip.ShowTooltip(false, null);
         statToolTip.ShowTooltip(false, null);
     }
 
-    public void ToggleSkillTree()
+    private void SetToolTipsAsLastSibling()
     {
-        skillTreeEnable = !skillTreeEnable;
-        skillTreeUI.gameObject.SetActive(skillTreeEnable);
-        skillToolTip.ShowTooltip(false,null);
-    }
-
-    public void ToggleInventory()
-    {
-        inventoryEnable = !inventoryEnable;
-        inventoryUI.gameObject.SetActive(inventoryEnable);
-        itemToolTip.ShowTooltip(false,null);
-        statToolTip.ShowTooltip(false,null);
+         itemToolTip.transform.SetAsLastSibling();
+         skillToolTip.transform.SetAsLastSibling();
+         statToolTip.transform.SetAsLastSibling();
     }
 }

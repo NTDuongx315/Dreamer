@@ -78,6 +78,7 @@ public class Player : Entity
         stats = GetComponent<Player_Stats>();
         
         input = new PlayerInputSet();
+        ui.SetupControlUI(input);
         
         idleState = new PlayerIdleState(this, stateMachine,"idle");
         moveState = new PlayerMoveState(this, stateMachine,"move");
@@ -202,9 +203,6 @@ public class Player : Entity
 
         input.Player.QuickItemSlot_1.performed += ctx => inventory.TryUseItemInSlot(1);
         input.Player.QuickItemSlot_2.performed += ctx => inventory.TryUseItemInSlot(2);
-        
-        input.Player.ToggleSkillTreeUI.performed += ctx => ui.ToggleSkillTree();
-        input.Player.ToggleInventoryUI.performed += ctx => ui.ToggleInventory();
     }
 
     private void OnDisable()

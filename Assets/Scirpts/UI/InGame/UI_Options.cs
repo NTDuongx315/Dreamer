@@ -1,16 +1,20 @@
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UI_Options : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Player player;
+    [SerializeField] private Toggle healthBarToggle;
+
+    private void Start()
     {
-        
+        player=FindFirstObjectByType<Player>();
+        healthBarToggle.onValueChanged.AddListener(OnHealthBarToggleChanged);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnHealthBarToggleChanged(bool isOn)
     {
-        
+        player.health.EnableHealthBar(isOn);
     }
 }

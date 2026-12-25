@@ -13,7 +13,8 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     private Entity entity;
     private Entity_Stats entityStats;
     private Entity_DropManager dropManager;
-    
+
+    private bool miniHealthBarActive;
     [SerializeField] protected float currentHealth;
     public bool isDead { get; private set; }
     protected bool canTakeDamage = true;
@@ -107,9 +108,12 @@ public class Entity_Health : MonoBehaviour, IDamagAble
     
     private void UpdateHealthBar()
     {
-        if (healthBar == null) return;
+        if (healthBar == null && healthBar.gameObject.activeSelf == false) return;
         healthBar.value = currentHealth / entityStats.GetMaxHealth();
     }
+
+    public void EnableHealthBar( bool enable) => healthBar?.gameObject.SetActive(enable);
+    
     public virtual bool TakeDamage(float damage, float elementalDamage, ElementalType element, Transform damageDealer)
     {
         if (isDead || !canTakeDamage) return false;
