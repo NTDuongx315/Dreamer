@@ -5,13 +5,14 @@ using UnityEngine;
 public class Inventory_Base : MonoBehaviour
 {
     public event Action OnInventoryChange;
+    protected Player player;
     
     public int maxInventorySlots = 10;
     public List<Inventory_Item> itemsList = new List<Inventory_Item>();
 
     protected virtual void Awake()
     {
-        
+        player = GetComponent<Player>();
     }
 
     public void TryUseItem(Inventory_Item itemToUse)
@@ -19,6 +20,8 @@ public class Inventory_Base : MonoBehaviour
         Inventory_Item consumable = itemsList.Find(item => item == itemToUse);
 
         if (consumable == null) return;
+        
+        if (consumable.itemEffect.CanBeUse(player) == false) return;
         
         consumable.itemEffect.ExecuteEffect();
 

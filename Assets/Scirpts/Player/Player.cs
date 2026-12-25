@@ -13,6 +13,7 @@ public class Player : Entity
     public Entity_StatusHandler statusHandler { get; private set; }
     public PLayer_Combat combat { get; private set; }
     public Inventory_Player inventory { get; private set; }
+    public Player_Stats stats { get; private set; }
 
     #region StateVar
     public PlayerIdleState idleState { get; private set; }
@@ -74,6 +75,7 @@ public class Player : Entity
         SkillManager = GetComponent<Player_SkillManager>();
         combat = GetComponent<PLayer_Combat>();
         inventory = GetComponent<Inventory_Player>();
+        stats = GetComponent<Player_Stats>();
         
         input = new PlayerInputSet();
         

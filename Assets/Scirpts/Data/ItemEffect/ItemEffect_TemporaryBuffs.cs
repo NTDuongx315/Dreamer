@@ -8,15 +8,14 @@ public class ItemEffect_TemporaryBuffs : ItemEffect_DataSO
     [SerializeField] private float duration;
     [SerializeField] private string source = Guid.NewGuid().ToString();
     
-    private Player_Stats playerStats;
 
-    public override bool CanBeUse()
+    public override bool CanBeUse(Player player)
     {
-        if(playerStats == null)
-            playerStats = FindFirstObjectByType<Player_Stats>();
-        
-        if(playerStats.CanApplyBuff(source))
+        if (player.stats.CanApplyBuff(source))
+        {
+            this.player = player;
             return true;
+        }
         else
         {
             Debug.Log("same buff effect cannot be applied twice");
@@ -26,6 +25,7 @@ public class ItemEffect_TemporaryBuffs : ItemEffect_DataSO
 
     public override void ExecuteEffect()
     {   
-        playerStats.ApplyBuff(buffs, duration, source);
+        player.stats.ApplyBuff(buffs, duration, source);
+        player = null;
     }
 }

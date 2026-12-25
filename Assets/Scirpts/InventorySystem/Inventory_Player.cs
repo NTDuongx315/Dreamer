@@ -4,27 +4,25 @@ using System;
 
 public class Inventory_Player : Inventory_Base
 {
-    public event Action<int, Inventory_Item> OnQuickSlotUsed;
+    public event Action<int> OnQuickSlotUsed;
     public int gold = 10000;
     
-    private Player player;
     public List<Inventory_EquipmentSlot> equipList;
     public Inventory_Storage storage { get; private set; }
 
     [Header("Quick Item Slot")] 
-    [SerializeField] private Inventory_Item[] quickItems = new Inventory_Item[2];
+    public Inventory_Item[] quickItems = new Inventory_Item[2];
 
     protected override void Awake()
     {
         base.Awake();
-        player = GetComponent<Player>();
         storage = FindFirstObjectByType<Inventory_Storage>();
     }
 
     public void SetQuickItemInSlot(int slotNumber, Inventory_Item itemToSet)
     {
         quickItems[slotNumber - 1] = itemToSet;
-        OnQuickSlotUsed?.Invoke(slotNumber - 1, itemToSet);
+        TriggerUpdateUI();
     }
 
     public void TryUseItemInSlot(int passedSlotnumber)
@@ -40,7 +38,8 @@ public class Inventory_Player : Inventory_Base
             quickItems[slotnumber] = FindSameItem(itemToUse);// stack1 hết thì kiểm tra xem còn stack nào mà cũng là small potion không thì asigned lại vào quickslot dùng tiếp.
         }
         
-        OnQuickSlotUsed?.Invoke(slotnumber, quickItems[slotnumber]);
+        TriggerUpdateUI();
+        OnQuickSlotUsed?.Invoke(slotnumber);
     }
 
     public void TryEquipItem(Inventory_Item item)

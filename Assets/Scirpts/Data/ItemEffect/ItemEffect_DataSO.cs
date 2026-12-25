@@ -4,10 +4,9 @@ public class ItemEffect_DataSO : ScriptableObject
 {
     [TextArea]
     public string effectDescription;
-
     protected Player player;
 
-    public virtual bool CanBeUse()
+    public virtual bool CanBeUse(Player player)
     {
         return true;
     }

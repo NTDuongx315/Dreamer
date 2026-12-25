@@ -38,7 +38,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
         {
             if (itemInSlot.itemData.itemType == ItemType.Consumable)
             {
-                if (itemInSlot.itemEffect.CanBeUse() == false) return;
+                
 
                 inventory.TryUseItem(itemInSlot);
             }
