@@ -3578,6 +3578,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5902cdff5c9466c409532496f4980d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemDatabase: {fileID: 11400000, guid: 82331843c31138a4d988b3939a64f0c9, type: 2}
   maxInventorySlots: 10
   itemsList: []
   materialStash: []
@@ -11257,7 +11258,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fileName: dreamer.json
-  encryptData: 1
+  encryptData: 0
 --- !u!4 &272053046
 Transform:
   m_ObjectHideFlags: 0
@@ -13303,6 +13304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5902cdff5c9466c409532496f4980d3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemDatabase: {fileID: 11400000, guid: 82331843c31138a4d988b3939a64f0c9, type: 2}
   maxInventorySlots: 10
   itemsList: []
   materialStash: []
@@ -27212,7 +27214,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0980d35de4c644b49a69e3894c54ae88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultIcon: {fileID: 6233239}
+  defaultIcon: {fileID: 301926915}
   itemIcon: {fileID: 1092892163}
   itemStackSize: {fileID: 1178567382}
   slotType: 2
@@ -33992,7 +33994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0980d35de4c644b49a69e3894c54ae88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultIcon: {fileID: 2119490815}
+  defaultIcon: {fileID: 1443428136}
   itemIcon: {fileID: 1500759610}
   itemStackSize: {fileID: 1763986803}
   slotType: 3
@@ -38249,7 +38251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5814176357343307198, guid: 53629a60f52264b40a062d5bf3ed4019, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.8461083
+      value: -6.05
       objectReference: {fileID: 0}
     - target: {fileID: 5814176357343307198, guid: 53629a60f52264b40a062d5bf3ed4019, type: 3}
       propertyPath: m_LocalPosition.y
@@ -45842,7 +45844,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 632.60425, y: 165}
+  m_AnchoredPosition: {x: 1580, y: 605}
   m_SizeDelta: {x: 0, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1092336322
@@ -49126,9 +49128,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cb2c76fd6fbefb4aae39ca6b652e589, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemDatabase: {fileID: 11400000, guid: 82331843c31138a4d988b3939a64f0c9, type: 2}
   maxInventorySlots: 10
   itemsList: []
-  gold: 10000
   equipList:
   - slotType: 1
     equipedItem:
@@ -49157,6 +49159,7 @@ MonoBehaviour:
   - itemData: {fileID: 0}
     stackSize: 0
     itemEffect: {fileID: 0}
+  gold: 10000
 --- !u!114 &1169564294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -49247,7 +49250,7 @@ MonoBehaviour:
   dropData: {fileID: 0}
   maxRarityAmount: 1200
   maxItemsToDrop: 3
-  chanceToLooseItem: 90
+  chanceToLooseItem: 0
 --- !u!1 &1170878431
 GameObject:
   m_ObjectHideFlags: 0
@@ -49570,6 +49573,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27de8355c9b9c0b41931ca0ea1af83c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  itemDatabase: {fileID: 11400000, guid: 82331843c31138a4d988b3939a64f0c9, type: 2}
   maxInventorySlots: 10
   itemsList: []
   shopData: {fileID: 11400000, guid: 33d6700bdd81e684a98dd0e1c763ab20, type: 2}
@@ -60752,7 +60756,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0.00012207031, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1443428138
@@ -65238,7 +65242,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   neededNodes: []
   conflictNodes: []
-  isUnlocked: 1
+  isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: 1fe8a7e82edc4a74981c5f1659b80c0d, type: 2}
   skillName: Quick dash
@@ -73357,7 +73361,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1648859660
 RectTransform:
   m_ObjectHideFlags: 0
@@ -74503,7 +74507,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -150}
+  m_AnchoredPosition: {x: 50, y: -50}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1684771918
@@ -75484,7 +75488,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0980d35de4c644b49a69e3894c54ae88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultIcon: {fileID: 97495924}
+  defaultIcon: {fileID: 1488228442}
   itemIcon: {fileID: 563689415}
   itemStackSize: {fileID: 1780330548}
   slotType: 3
@@ -91457,7 +91461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0980d35de4c644b49a69e3894c54ae88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultIcon: {fileID: 1771276099}
+  defaultIcon: {fileID: 366607467}
   itemIcon: {fileID: 945135316}
   itemStackSize: {fileID: 671162447}
   slotType: 1

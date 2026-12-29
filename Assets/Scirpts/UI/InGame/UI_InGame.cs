@@ -33,6 +33,7 @@ public class UI_InGame : MonoBehaviour
         inventory = player.inventory;
         inventory.OnInventoryChange += UpdateQuickSlotUI;
         inventory.OnQuickSlotUsed += PlayQuickSlotFeedback;
+
     }
 
     public void PlayQuickSlotFeedback(int slotNumber) => quickItemSlots[slotNumber].simulateButtonFeedback();
@@ -67,6 +68,7 @@ public class UI_InGame : MonoBehaviour
     }
 
     public void HideQuickItemOption() => quickItemOptionsParent.position = new Vector3(0, 9999);
+    
     public UI_SkillSlot GetSkillSlot(SkillType skillType)
     {
         if (skillSlots == null)

@@ -7,6 +7,9 @@ public class Inventory_Base : MonoBehaviour, ISaveable
     public event Action OnInventoryChange;
     protected Player player;
     
+    [Header("ITEM DATABASE")]
+    [SerializeField] protected ItemListDataSO itemDatabase;
+    
     public int maxInventorySlots = 10;
     public List<Inventory_Item> itemsList = new List<Inventory_Item>();
 
@@ -40,7 +43,7 @@ public class Inventory_Base : MonoBehaviour, ISaveable
 
     public Inventory_Item FindStackable(Inventory_Item itemToAdd)
     {
-        return itemsList.Find(item => item.itemData == itemToAdd.itemData);
+        return itemsList.Find(item => item.itemData == itemToAdd.itemData && item.CanAddStack());
     }
     
     public void AddItem(Inventory_Item itemToAdd)

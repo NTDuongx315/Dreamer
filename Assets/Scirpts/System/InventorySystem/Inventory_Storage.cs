@@ -149,4 +149,85 @@ public class Inventory_Storage : Inventory_Base
         }
         TriggerUpdateUI();
     }
+    
+    public override void SaveData(ref GameData data)
+    {
+        base.SaveData(ref data);
+        data.storageItems.Clear();
+        
+        foreach (var item in itemsList)
+        {
+            if (item != null && item.itemData != null)
+            {
+                string saveID = item.itemData.saveID;
+
+                if (data.storageItems.ContainsKey(saveID) == false)
+                    data.storageItems[saveID] = 0;
+                
+                data.storageItems[saveID] += item.stackSize;
+            }
+        }
+        
+        data.storageMaterials.Clear();
+        foreach (var item in materialStash)
+        {
+            if (item != null && item.itemData != null)
+            {
+                string saveID = item.itemData.saveID;
+
+                if (data.storageMaterials.ContainsKey(saveID) == false)
+                    data.storageMaterials[saveID] = 0;
+                
+                data.storageMaterials[saveID] += item.stackSize;
+            }
+        }
+    }
+
+    public override void LoadData(GameData data)
+    {
+        itemsList.Clear();
+        materialStash.Clear();
+        
+        foreach (var entry in data.storageItems)
+        {
+            string saveId = entry.Key;
+            int stackSize = entry.Value;
+            
+            ItemDataSO itemData = itemDatabase.GetItemData(saveId);
+
+            if (itemData == null)
+            {
+                Debug.LogWarning("Item not found: " + saveId);
+                continue;
+            }
+
+            for (int i = 0; i < stackSize; i++)
+            {
+                Inventory_Item itemToLoad = new Inventory_Item(itemData);
+                AddItem(itemToLoad);
+            }
+        }
+        
+        foreach (var entry in data.storageMaterials)
+        {
+            string saveId = entry.Key;
+            int stackSize = entry.Value;
+            
+            ItemDataSO itemData = itemDatabase.GetItemData(saveId);
+
+            if (itemData == null)
+            {
+                Debug.LogWarning("Item not found: " + saveId);
+                continue;
+            }
+
+            for (int i = 0; i < stackSize; i++)
+            {
+                Inventory_Item itemToLoad = new Inventory_Item(itemData);
+                AddMaterialToStash(itemToLoad);
+            }
+        }
+        
+        TriggerUpdateUI();
+    }
 }

@@ -1,10 +1,13 @@
 using System;
+using UnityEditor;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Material data - ", menuName = "RPG Setup/ Item Data/ Material Item")]
 
 public class ItemDataSO : ScriptableObject
 {
+    public string saveID { get; private set; }
+    
     [Header("Merchant detials")] 
     [Range(0,10000)]
     public int itemPrice = 100;
@@ -34,6 +37,10 @@ public class ItemDataSO : ScriptableObject
     private void OnValidate()
     {
         dropChane = GetDropChance();
+#if UNITY_EDITOR
+        string path= AssetDatabase.GetAssetPath(this);
+        saveID = AssetDatabase.AssetPathToGUID(path);
+#endif
     }
 
     public float GetDropChance()
