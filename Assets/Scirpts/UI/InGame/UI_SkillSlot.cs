@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class UI_SkillSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class  UI_SkillSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private UI ui; //for showing tooltip
     private Image skillIcon;

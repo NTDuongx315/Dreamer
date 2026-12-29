@@ -46,7 +46,11 @@ public class Skill_Base : MonoBehaviour
 
     protected bool Unlocked(SkillUpgradeType upgradeCheck) => upgradeType == upgradeCheck;
     
+    public SkillUpgradeType GetSkillUpgrade() => upgradeType;
+    public SkillType GetSkillType() => skillType;
+    
     protected bool OnCoolDown() => Time.time < lastTimeUsed + cooldown; // return true when still on cooldown
+    
     public void SetSkillOnCooldown()
     {
         player.ui.inGameUI.GetSkillSlot(skillType).StartCooldown(cooldown);

@@ -97,6 +97,7 @@ public class Inventory_Base : MonoBehaviour, ISaveable
     }
     
     public void TriggerUpdateUI() => OnInventoryChange?.Invoke();
+    
     public virtual void LoadData(GameData data)
     {
     }

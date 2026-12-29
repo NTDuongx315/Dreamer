@@ -13,6 +13,12 @@ public class GameData //cotains all data that needs to be saved
     
     public SerializableDict<string, ItemType> equipedItems;
 
+    public int skillPoint;
+    public SerializableDict<string, bool> skillTreeUI;
+    public SerializableDict<SkillType, SkillUpgradeType> skillUpgrade;
+
+    public Vector3 savedCheckpoint;
+
     public GameData()
     {
         inventory = new SerializableDict<string, int>();
@@ -20,5 +26,8 @@ public class GameData //cotains all data that needs to be saved
         storageMaterials = new SerializableDict<string, int>();
         
         equipedItems = new SerializableDict<string, ItemType>();
+
+        skillTreeUI = new SerializableDict<string, bool>(); 
+        skillUpgrade = new SerializableDict<SkillType, SkillUpgradeType>();
     }
 }

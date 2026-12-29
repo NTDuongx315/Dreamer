@@ -4,6 +4,8 @@ using System;
 
 public class Player : Entity
 {
+    public static Player instance;
+    
     public UI ui;
     public static event Action OnplayerDeath;
     public PlayerInputSet input {get; private set;}
@@ -68,6 +70,7 @@ public class Player : Entity
     {
         base.Awake();
 
+        instance = this;
         ui = FindAnyObjectByType<UI>();
         vfx = GetComponent<Player_VFX>();
         health = GetComponent<Entity_Health>();

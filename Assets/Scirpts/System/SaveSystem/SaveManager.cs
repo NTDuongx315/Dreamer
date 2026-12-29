@@ -6,12 +6,19 @@ using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
+    public static SaveManager instance;
+    
     private FileDataHandler dataHandler;
     private GameData gameData;
     private List<ISaveable> allSavables;
     
     [SerializeField] private string fileName = "dreamer.json";
     [SerializeField] private bool encryptData = true;
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     //function with IEnumerator will automatically start with unity
     private IEnumerator Start() //find any same component and load the save data
@@ -45,6 +52,8 @@ public class SaveManager : MonoBehaviour
         
         dataHandler.SaveData(gameData);
     }
+
+    public GameData GetGameData() => gameData;
 
     [ContextMenu("Delete Save Data")]
     public void DeleteSaveData()

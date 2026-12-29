@@ -1,7 +1,8 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class UI_SkillTree : MonoBehaviour
+public class UI_SkillTree : MonoBehaviour, ISaveable
 {
     [SerializeField] private int skillPoint;
     [SerializeField] private TextMeshProUGUI skillPointText;
@@ -54,6 +55,48 @@ public class UI_SkillTree : MonoBehaviour
         foreach (var node in parentNodes)
         {
             node.UpdateAllConnections(); 
+        }
+    }
+
+    public void LoadData(GameData data)
+    {
+        skillPoint = data.skillPoint;
+
+        foreach (var node in allNodes)
+        {
+            string skillDataName = node.skillData.name;
+            if (data.skillTreeUI.TryGetValue(skillDataName, out bool unlocked) && unlocked)
+                node.UnlockWithSaveData();
+        }
+
+        foreach (var skill in skillManager.allSkills)
+        {
+            if(data.skillUpgrade.TryGetValue(skill.GetSkillType(), out SkillUpgradeType upgradeType))
+            {
+                var upgradeNode =
+                    allNodes.FirstOrDefault(node => node.skillData.upgradeData.upgradeType == upgradeType);
+                
+                if(upgradeNode != null)
+                    skill.SetSkillUpgrade(upgradeNode.skillData);
+            }
+        }
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.skillPoint = skillPoint;
+        data.skillTreeUI.Clear();
+        data.skillUpgrade.Clear();
+
+        foreach (var node in allNodes)
+        {
+            string skillName = node.skillData.name;
+            data.skillTreeUI[skillName] = node.isUnlocked;
+        }
+
+        foreach (var skill in skillManager.allSkills)
+        {
+            data.skillUpgrade[skill.GetSkillType()] = skill.GetSkillUpgrade();
         }
     }
 }
