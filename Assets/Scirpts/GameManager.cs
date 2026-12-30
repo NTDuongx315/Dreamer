@@ -1,0 +1,91 @@
+using System.Linq;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance;
+    private Vector3 lastDeathPosition;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+    
+    public void SetLastDeathPosition(Vector3 position) => lastDeathPosition = position;
+
+    public void RestartScene()
+    {
+        SaveManager.instance.SaveGame();
+        string sceneName = SceneManager.GetActiveScene().name;
+        ChangeScene(sceneName, RespawnType.None);
+    }
+
+    public void ChangeScene(string sceneName, RespawnType respawnType)
+    {
+        StartCoroutine(ChangeSceneCo(sceneName, respawnType));
+    }
+
+    private IEnumerator ChangeSceneCo(string sceneName, RespawnType respawnType)
+    {
+        yield return new WaitForSeconds(1);
+        
+        SceneManager.LoadScene(sceneName);
+        
+        yield return new WaitForSeconds(0.2f);
+
+        Vector3 position = GetNewPlayerPosition(respawnType);
+        
+        if(position != Vector3.zero)
+            Player.instance.TeleportPlayer(position);
+    }
+
+    private Vector3 GetNewPlayerPosition(RespawnType type)
+    {
+        if (type == RespawnType.None)
+        {
+            var data = SaveManager.instance.GetGameData();
+            var checkPoints = FindObjectsByType<Object_Checkpoint>(FindObjectsSortMode.None);
+            var unlockedCheckpoints = checkPoints
+                .Where(cp => data.unlockCheckpoints.TryGetValue(cp.getCheckpointId(), out bool unlocked) && unlocked)
+                .Select(cp => cp.GetPosition())
+                .ToList(); //find all unlockedCheckpoints add to a list
+
+            var enterWaypoints = FindObjectsByType<Object_Waypoint>(FindObjectsSortMode.None)
+                .Where(wp => wp.GetWaypointType() == RespawnType.Enter)
+                .Select(wp => wp.GetPositionAndGetTriggerFalse())
+                .ToList(); //find all enterWaypoints add to a list
+
+            var selectedPosition = unlockedCheckpoints.Concat(enterWaypoints).ToList(); //combine 2 lists into one
+            
+            if(selectedPosition.Count == 0)
+                return Vector3.zero;
+
+            return selectedPosition.OrderBy(position => Vector3.Distance(position, lastDeathPosition))
+                .First(); //sort the overall list by order of distance from the checkpoint and the lastDeathPosition, pick the first one in the list which is the closest
+        }
+
+        return GetWaypointPosition(type);
+    }
+
+    private Vector3 GetWaypointPosition(RespawnType type)
+    {
+        var waypoint = FindObjectsByType<Object_Waypoint>(FindObjectsSortMode.None);
+
+        foreach (var point in waypoint )
+        {
+            if (point.GetWaypointType() == type)
+                return point.GetPositionAndGetTriggerFalse();
+        }
+        
+        return Vector3.zero;
+    }
+}

@@ -7,17 +7,17 @@ public class GameData //cotains all data that needs to be saved
 {
     public int gold;
     public List<Inventory_Item> itemList;
-    public SerializableDict<string, int> inventory;
+    public SerializableDict<string, int> inventory; //itemSaveId -> stackSize
     public SerializableDict<string, int> storageItems;
     public SerializableDict<string, int> storageMaterials;
     
-    public SerializableDict<string, ItemType> equipedItems;
+    public SerializableDict<string, ItemType> equipedItems; //slotType -> itemSaveId
 
     public int skillPoint;
-    public SerializableDict<string, bool> skillTreeUI;
-    public SerializableDict<SkillType, SkillUpgradeType> skillUpgrade;
+    public SerializableDict<string, bool> skillTreeUI; //skill name -> unlock status
+    public SerializableDict<SkillType, SkillUpgradeType> skillUpgrade; //skill type -> upgrade type
 
-    public Vector3 savedCheckpoint;
+    public SerializableDict<string, bool> unlockCheckpoints; //checkpoint id -> unlocked status
 
     public GameData()
     {

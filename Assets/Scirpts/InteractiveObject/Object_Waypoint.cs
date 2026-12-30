@@ -7,9 +7,21 @@ public class Object_Waypoint : MonoBehaviour
     [SerializeField] private string transferToScene;
     
     [Space]
-    public RespawnType waypointType;
+    [SerializeField] private RespawnType waypointType;
     [SerializeField] private RespawnType connectedWaypoint;
+    [SerializeField] private Transform respawnPoint;
     [SerializeField] private bool canbeTriggered = true;
+    
+    public void SetCanBeTriggered(bool canBeTriggered) => this.canbeTriggered = canBeTriggered;
+    
+    public RespawnType GetWaypointType() => waypointType;
+
+    public Vector3 GetPositionAndGetTriggerFalse()
+    {
+        canbeTriggered = false;
+        return respawnPoint == null ? transform.position : respawnPoint.position;
+    }
+        
 
     private void OnValidate()
     {
@@ -18,7 +30,7 @@ public class Object_Waypoint : MonoBehaviour
         if (waypointType == RespawnType.Enter)
             connectedWaypoint = RespawnType.Exit;
 
-        if (connectedWaypoint == RespawnType.Exit)
+        if (waypointType == RespawnType.Exit)
             connectedWaypoint = RespawnType.Enter;
     }
 
@@ -27,7 +39,7 @@ public class Object_Waypoint : MonoBehaviour
         if (canbeTriggered == false) return;
         
         SaveManager.instance.SaveGame();
-        SceneManager.LoadScene(transferToScene);
+        GameManager.instance.ChangeScene(transferToScene, connectedWaypoint);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
