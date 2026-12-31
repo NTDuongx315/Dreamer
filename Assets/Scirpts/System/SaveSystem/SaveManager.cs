@@ -36,11 +36,11 @@ public class SaveManager : MonoBehaviour
         gameData = dataHandler.LoadData();
         if (gameData == null)
         {
-            Debug.Log("Np save data found, creating new save");
+            Debug.Log("No save data found, creating new save");
             gameData = new GameData();
             return;
         }
-        
+
         foreach(var saveable in allSavables)
             saveable.LoadData(gameData);
     }

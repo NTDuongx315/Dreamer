@@ -23,6 +23,9 @@ public class GameData //cotains all data that needs to be saved
     public string portaldestinationSceneName;
     public bool returnFromBase;
 
+    public string lastScenePlayed;
+    public Vector3 lastPlayerPosition;
+
     public GameData()
     {
         inventory = new SerializableDict<string, int>();
@@ -34,6 +37,7 @@ public class GameData //cotains all data that needs to be saved
         skillTreeUI = new SerializableDict<string, bool>(); 
         skillUpgrade = new SerializableDict<SkillType, SkillUpgradeType>();
         
+        unlockCheckpoints = new SerializableDict<string, bool>();
         inScenePortals = new SerializableDict<string, Vector3>();
     }
 }

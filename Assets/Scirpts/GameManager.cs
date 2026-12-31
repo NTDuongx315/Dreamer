@@ -3,10 +3,15 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class GameManager : MonoBehaviour, ISaveable
 {
     public static GameManager instance;
-    private Vector3 lastDeathPosition;
+    private Vector3 lastPlayerPosition;
+
+    // private string lastScenePlayed;
+    // A new game skips LoadData, so Play needs a destination from the start.
+    private const string FirstScene = "Level 0";
+    private string lastScenePlayed = FirstScene;
 
     private void Awake()
     {
@@ -20,7 +25,12 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
     
-    public void SetLastDeathPosition(Vector3 position) => lastDeathPosition = position;
+    //public void SetLastPlayerPosition(Vector3 position) => lastPlayerPosition = position;
+
+    public void ContinuePlay()
+    {
+        ChangeScene(lastScenePlayed, RespawnType.Nonspecific);
+    }
 
     public void RestartScene()
     {
@@ -80,7 +90,7 @@ public class GameManager : MonoBehaviour
             if(selectedPosition.Count == 0)
                 return Vector3.zero;
 
-            return selectedPosition.OrderBy(position => Vector3.Distance(position, lastDeathPosition))
+            return selectedPosition.OrderBy(position => Vector3.Distance(position, lastPlayerPosition))
                 .First(); //sort the overall list by order of distance from the checkpoint and the lastDeathPosition, pick the first one in the list which is the closest
         }
 
@@ -98,5 +108,25 @@ public class GameManager : MonoBehaviour
         }
         
         return Vector3.zero;
+    }
+
+    public void LoadData(GameData data)
+    {
+        lastScenePlayed = data.lastScenePlayed;
+        lastPlayerPosition = data.lastPlayerPosition;
+
+        if (string.IsNullOrEmpty(lastScenePlayed))
+            // lastScenePlayed = "Level 0";
+            lastScenePlayed = FirstScene;
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        if (currentScene == "Main Menu") return;
+
+        data.lastPlayerPosition = Player.instance.transform.position;
+        data.lastScenePlayed = currentScene;
     }
 }
