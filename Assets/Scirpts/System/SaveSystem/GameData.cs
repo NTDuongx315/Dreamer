@@ -18,6 +18,10 @@ public class GameData //cotains all data that needs to be saved
     public SerializableDict<SkillType, SkillUpgradeType> skillUpgrade; //skill type -> upgrade type
 
     public SerializableDict<string, bool> unlockCheckpoints; //checkpoint id -> unlocked status
+    public SerializableDict<string, Vector3> inScenePortals; //scene name -> portal position
+    
+    public string portaldestinationSceneName;
+    public bool returnFromBase;
 
     public GameData()
     {
@@ -29,5 +33,7 @@ public class GameData //cotains all data that needs to be saved
 
         skillTreeUI = new SerializableDict<string, bool>(); 
         skillUpgrade = new SerializableDict<SkillType, SkillUpgradeType>();
+        
+        inScenePortals = new SerializableDict<string, Vector3>();
     }
 }

@@ -24,13 +24,13 @@ public class GameManager : MonoBehaviour
 
     public void RestartScene()
     {
-        SaveManager.instance.SaveGame();
         string sceneName = SceneManager.GetActiveScene().name;
-        ChangeScene(sceneName, RespawnType.None);
+        ChangeScene(sceneName, RespawnType.Nonspecific);
     }
 
     public void ChangeScene(string sceneName, RespawnType respawnType)
     {
+        SaveManager.instance.SaveGame();
         StartCoroutine(ChangeSceneCo(sceneName, respawnType));
     }
 
@@ -50,7 +50,18 @@ public class GameManager : MonoBehaviour
 
     private Vector3 GetNewPlayerPosition(RespawnType type)
     {
-        if (type == RespawnType.None)
+        if (type == RespawnType.Portal)
+        {
+            Object_Portal portal = Object_Portal.instance;
+            
+            Vector3 position = portal.GetPosition();
+
+            portal.SetTrigger(false); //set cantriggered to false so only when player walk out of the trigger2d so the cantriggered be true again. avoid
+            portal.DisableIfNeeded();
+            return position;
+        }
+        
+        if (type == RespawnType.Nonspecific)
         {
             var data = SaveManager.instance.GetGameData();
             var checkPoints = FindObjectsByType<Object_Checkpoint>(FindObjectsSortMode.None);

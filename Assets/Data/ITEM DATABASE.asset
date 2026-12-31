@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemList:
   - {fileID: 11400000, guid: 4f72b9900ffa26d49a14cc290346a995, type: 2}
+  - {fileID: 11400000, guid: f763ff443bc06b749b3c23dfa2b2abf2, type: 2}
   - {fileID: 11400000, guid: 3af8cf0cb63b1d44da508a4d1ccc3fcc, type: 2}
   - {fileID: 11400000, guid: 9c443ede953a28a4a9b9e5fd4c8ecb5b, type: 2}
   - {fileID: 11400000, guid: 61d6f2e86fe2d7044981d3c63b682fa5, type: 2}

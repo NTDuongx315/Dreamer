@@ -38,7 +38,6 @@ public class Object_Waypoint : MonoBehaviour
     {
         if (canbeTriggered == false) return;
         
-        SaveManager.instance.SaveGame();
         GameManager.instance.ChangeScene(transferToScene, connectedWaypoint);
     }
 
