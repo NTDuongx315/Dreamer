@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UI_Options : MonoBehaviour
@@ -9,7 +10,7 @@ public class UI_Options : MonoBehaviour
 
     private void Start()
     {
-        player=FindFirstObjectByType<Player>();
+        player = FindFirstObjectByType<Player>();
         healthBarToggle.onValueChanged.AddListener(OnHealthBarToggleChanged);
     }
 
@@ -17,4 +18,6 @@ public class UI_Options : MonoBehaviour
     {
         player.health.EnableHealthBar(isOn);
     }
+
+    public void GoMainMenuBTN() => GameManager.instance.ChangeScene("Main Menu", RespawnType.Nonspecific);
 }

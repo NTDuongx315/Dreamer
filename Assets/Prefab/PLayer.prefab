@@ -625,7 +625,6 @@ GameObject:
   - component: {fileID: 4693562985329376241}
   - component: {fileID: 232802910035743719}
   - component: {fileID: 3835407255745694449}
-  - component: {fileID: 8773396869266714381}
   - component: {fileID: 7457425601709114643}
   m_Layer: 7
   m_Name: PLayer
@@ -974,30 +973,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemDropPrefab: {fileID: 4166824613276452607, guid: afad7db097b1c7b428afc67ddbd3a7c5, type: 3}
-  dropData: {fileID: 0}
+  dropData: {fileID: 11400000, guid: 82331843c31138a4d988b3939a64f0c9, type: 2}
   maxRarityAmount: 1200
-  maxItemsToDrop: 3
-  chanceToLooseItem: 0
---- !u!114 &8773396869266714381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7360037552598929645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f202a1e5690c7aa4e931b5d96a98a5f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentHealth: 0
-  regenInterval: 1
-  canRegenHealth: 1
-  knockbackPower: {x: 1.5, y: 2.5}
-  heavyKnockbackPower: {x: 7, y: 7}
-  knockBackDuration: 0.2
-  heavyKnockbackDuration: 0.5
-  heavyAttackThreshold: 0.3
+  maxItemsToDrop: 4
+  chanceToLooseItem: 100
 --- !u!114 &7457425601709114643
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -41,6 +41,8 @@ public class GameManager : MonoBehaviour, ISaveable
     public void ChangeScene(string sceneName, RespawnType respawnType)
     {
         SaveManager.instance.SaveGame();
+        
+        Time.timeScale = 1;
         StartCoroutine(ChangeSceneCo(sceneName, respawnType));
     }
 
@@ -49,9 +51,14 @@ public class GameManager : MonoBehaviour, ISaveable
         yield return new WaitForSeconds(1);
         
         SceneManager.LoadScene(sceneName);
+
         
         yield return new WaitForSeconds(0.2f);
+        
+        Player player = Player.instance;
 
+        if (player == null) yield break;
+        
         Vector3 position = GetNewPlayerPosition(respawnType);
         
         if(position != Vector3.zero)

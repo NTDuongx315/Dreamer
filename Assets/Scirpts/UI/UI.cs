@@ -11,18 +11,14 @@ public class UI : MonoBehaviour
     public UI_SkillToolTip skillToolTip {get; private set;}
     public UI_ItemToolTip itemToolTip {get; private set;}
     public UI_StatToolTip statToolTip {get; private set;}
-    
     public UI_SkillTree skillTreeUI {get; private set;}
     public UI_Inventory inventoryUI {get; private set;}
-    
     public UI_Storage storageUI {get; private set;}
-    
     public UI_Craft craftUI {get; private set;}
-    
     public UI_Merchant merchantUI {get; private set;}
     public UI_InGame inGameUI {get; private set;}
-    
     public UI_Options optionsUI {get; private set;}
+    public UI_DeathScreen deathScreenUI {get; private set;}
 
     #endregion
     
@@ -42,6 +38,7 @@ public class UI : MonoBehaviour
         merchantUI = GetComponentInChildren<UI_Merchant>(true);
         inGameUI = GetComponentInChildren<UI_InGame>(true);
         optionsUI = GetComponentInChildren<UI_Options>(true);
+        deathScreenUI=GetComponentInChildren<UI_DeathScreen>(true);
         
         skillTreeEnable = skillTreeUI.gameObject.activeSelf;
         inventoryEnable = inventoryUI.gameObject.activeSelf;
@@ -74,6 +71,12 @@ public class UI : MonoBehaviour
 
             OpenOptionUI();
         };
+    }
+
+    public void OpenDeathScreenUI()
+    {
+        SwitchTo(deathScreenUI.gameObject);
+        input.Disable();
     }
 
     private void StopPlayerControls(bool stopControls) //disable player controls when any UI is open
@@ -124,25 +127,27 @@ public class UI : MonoBehaviour
 
     public void OpenOptionUI()
     {
-        foreach(var element in uiElements)
-            element.gameObject.SetActive(false);
-        
         HideAllTooltips();
         StopPlayerControls(true);
-        optionsUI.gameObject.SetActive(true);
+        SwitchTo(optionsUI.gameObject);
     }
 
     public void SwitchToInGameUI()
     {
-        foreach(var element in uiElements)
-            element.gameObject.SetActive(false);
-        
         HideAllTooltips();
         StopPlayerControls(false);
-        inGameUI.gameObject.SetActive(true);
+        SwitchTo(inGameUI.gameObject);
         
         skillTreeEnable = false;
         inventoryEnable = false;
+    }
+
+    private void SwitchTo(GameObject objectToSwitchOn)
+    {
+        foreach(var element in uiElements)
+            element.gameObject.SetActive(false);
+        
+        objectToSwitchOn.SetActive(true);
     }
 
     public void OpenStorageUI(bool openStorageUI)
