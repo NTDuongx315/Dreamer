@@ -11,7 +11,7 @@ public class GameData //cotains all data that needs to be saved
     public SerializableDict<string, int> storageItems;
     public SerializableDict<string, int> storageMaterials;
     
-    public SerializableDict<string, ItemType> equipedItems; //slotType -> itemSaveId
+    public SerializableDict<string, ItemType> equipedItems; //itemSaveId -> itemSlot
 
     public int skillPoint;
     public SerializableDict<string, bool> skillTreeUI; //skill name -> unlock status

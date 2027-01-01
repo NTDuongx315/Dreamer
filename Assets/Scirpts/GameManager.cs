@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour, ISaveable
     // A new game skips LoadData, so Play needs a destination from the start.
     private const string FirstScene = "Level 0";
     private string lastScenePlayed = FirstScene;
+    private bool dataLoaded;
 
     private void Awake()
     {
@@ -48,12 +49,22 @@ public class GameManager : MonoBehaviour, ISaveable
 
     private IEnumerator ChangeSceneCo(string sceneName, RespawnType respawnType)
     {
-        yield return new WaitForSeconds(1);
+        UI_FadeScreen fadeScreen = FindfadeScreenUI();
         
-        SceneManager.LoadScene(sceneName);
+        fadeScreen.DoFadeOut();
+        yield return fadeScreen.fadeEffectCo;
+        
+        SceneManager.LoadScene(sceneName); //when this one activate, it loads the new scene so the fadeScreen above is no longer exist in the current scene
 
+        dataLoaded = false; //dataLoaded is true at first(when just load to any level scene), when changeScene, the function activate SaveGame func and startCo(ChangeSceneCo) at the same frame 
+        yield return null; //this accidentally jump into load scene even when the SaveGame func is not finish the last line which set dataLoaded = false
+                           //because of that, this will force the dataLoaded = false also wait for 1 frame so the SaveGame funct could finish itself and continue.
         
-        yield return new WaitForSeconds(0.2f);
+        while (dataLoaded == false)
+            yield return null;
+
+        fadeScreen = FindfadeScreenUI(); //that's why need to reassigned
+        fadeScreen.DoFadeIn();
         
         Player player = Player.instance;
 
@@ -63,6 +74,14 @@ public class GameManager : MonoBehaviour, ISaveable
         
         if(position != Vector3.zero)
             Player.instance.TeleportPlayer(position);
+    }
+
+    public UI_FadeScreen FindfadeScreenUI()
+    {
+        if (UI.instance != null)
+            return UI.instance.fadeScreenUI;
+        else
+            return FindFirstObjectByType<UI_FadeScreen>();
     }
 
     private Vector3 GetNewPlayerPosition(RespawnType type)
@@ -125,6 +144,8 @@ public class GameManager : MonoBehaviour, ISaveable
         if (string.IsNullOrEmpty(lastScenePlayed))
             // lastScenePlayed = "Level 0";
             lastScenePlayed = FirstScene;
+        
+        dataLoaded = true;
     }
 
     public void SaveData(ref GameData data)
@@ -135,5 +156,6 @@ public class GameManager : MonoBehaviour, ISaveable
 
         data.lastPlayerPosition = Player.instance.transform.position;
         data.lastScenePlayed = currentScene;
+        dataLoaded = false;
     }
 }
