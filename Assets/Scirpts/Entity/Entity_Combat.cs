@@ -4,8 +4,9 @@ using UnityEngine;
 public class Entity_Combat : MonoBehaviour
 {
     public event Action<float> OnDoingPhysicalDamage;
-    
-    private Entity_VFX entityVFX;
+
+    private Entity_SFX sfx;
+    private Entity_VFX vfx;
     private Entity_Stats stat;
 
     public DamageScaleData basicScale;
@@ -17,11 +18,13 @@ public class Entity_Combat : MonoBehaviour
     
     private void Awake()
     {
-        entityVFX = GetComponent<Entity_VFX>();
+        vfx = GetComponent<Entity_VFX>();
         stat = GetComponent<Entity_Stats>();
+        sfx = GetComponent<Entity_SFX>();
     }
     public void PerformAttack()
     {
+        bool targetGotHit = false;
         foreach (var target in GetDetectedCollider())
         {
             //interface sẽ thay thế nhiệm vụ gọi hàm TakeDamage, cơ chế chính của interface là bắt buộc phải set 1 
@@ -37,7 +40,7 @@ public class Entity_Combat : MonoBehaviour
             if (damagAble == null) continue;//skip target, go to next target
 
             AttackData attackData = stat.GetAttackData(basicScale);
-            bool targetGotHit = damagAble.TakeDamage(attackData.physicalDamage, attackData.elementalDamage, attackData.element , transform);
+            targetGotHit = damagAble.TakeDamage(attackData.physicalDamage, attackData.elementalDamage, attackData.element , transform);
             
             if (attackData.element != ElementalType.None)
                 target.GetComponent<Entity_StatusHandler>()?.ApplyStatusEffect(attackData.element, attackData.effectData);
@@ -45,9 +48,11 @@ public class Entity_Combat : MonoBehaviour
             if (targetGotHit)
             {
                 OnDoingPhysicalDamage?.Invoke(attackData.physicalDamage);
-                entityVFX.CreateOnHitVfx(target.transform, attackData.isCrit, attackData.element);
+                vfx.CreateOnHitVfx(target.transform, attackData.isCrit, attackData.element);
+                sfx?.PlayAttackHit();
             }
         }
+        if(!targetGotHit) sfx?.PlayAttackMiss();
     }
 
     protected Collider2D[] GetDetectedCollider()
